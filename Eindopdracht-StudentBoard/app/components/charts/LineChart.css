@@ -1,0 +1,62 @@
+.c-line-chart {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.c-line-chart__grid {
+  stroke: var(--color-chart-grid);
+  stroke-width: 1;
+}
+
+.c-line-chart__axis {
+  font-size: var(--font-size-xs);
+  fill: var(--color-text-subtlest);
+}
+
+.c-line-chart__axis--y {
+  dominant-baseline: middle;
+}
+
+.c-line-chart__axis--x {
+  text-anchor: middle;
+}
+
+.c-line-chart__line {
+  fill: none;
+  stroke: var(--color-chart-accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: line-draw 600ms var(--ease-out-quart) both;
+}
+
+/* Eenmalig bij het laden. Reduced motion: animation none → dashoffset blijft 0. */
+@keyframes line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* Open punten = context, gevuld punt = huidige waarde (vorm, niet enkel kleur) */
+.c-line-chart__point {
+  fill: var(--color-background-surface);
+  stroke: var(--color-chart-accent);
+  stroke-width: 2;
+
+  [data-accent='true'] > & {
+    fill: var(--color-chart-accent);
+  }
+}
+
+.c-line-chart__value {
+  font-size: var(--font-size-xs);
+  text-anchor: middle;
+  fill: var(--color-text-subtle);
+
+  [data-accent='true'] > & {
+    font-weight: var(--font-weight-semibold);
+    fill: var(--color-text-brand);
+  }
+}

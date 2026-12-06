@@ -1,0 +1,157 @@
+/*
+ * Rooster = CSS grid met 1 rij per kwartier (08:00–17:00 = 36 rijen).
+ * Een les staat van rij --start tot rij --end (berekend uit de data).
+ */
+.c-time-grid {
+  --c-time-grid-row: 1.25rem;
+  --c-time-grid-rows: 36;
+  --c-time-grid-height: calc(var(--c-time-grid-row) * var(--c-time-grid-rows));
+}
+
+.c-time-grid__gutter {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(var(--c-time-grid-rows), var(--c-time-grid-row));
+  height: var(--c-time-grid-height);
+}
+
+.c-time-grid__hour {
+  grid-row: var(--row);
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-16);
+  color: var(--color-text-subtlest);
+  translate: 0 -50%;
+}
+
+/* Laatste label (17:00) staat op de onderrand */
+.c-time-grid__hour--last {
+  position: absolute;
+  bottom: 0;
+  translate: 0 50%;
+}
+
+.c-time-grid__now-label {
+  position: absolute;
+  top: var(--now);
+  left: 0;
+  padding: 0 var(--space-050);
+  border-radius: var(--radius-100);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-16);
+  color: var(--color-text-inverse);
+  background-color: var(--color-background-inverse);
+  translate: 0 -50%;
+}
+
+.c-time-grid__day {
+  position: relative;
+  height: var(--c-time-grid-height);
+  border-radius: var(--radius-200);
+  /* Uurlijnen: elke 4 rijen een lichte lijn (geen extra elementen nodig) */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--color-chart-grid) 0 1px,
+    transparent 1px calc(var(--c-time-grid-row) * 4)
+  );
+
+  &[data-today='true'] {
+    background-color: var(--color-background);
+  }
+}
+
+.c-time-grid__lessons {
+  display: grid;
+  grid-template-rows: repeat(var(--c-time-grid-rows), var(--c-time-grid-row));
+  height: 100%;
+}
+
+.c-time-grid__now-line {
+  position: absolute;
+  top: var(--now);
+  right: 0;
+  left: 0;
+  height: var(--border-width-200);
+  background-color: var(--color-background-inverse);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(var(--space-050) * -1);
+    width: var(--space-100);
+    height: var(--space-100);
+    border-radius: var(--radius-full);
+    background-color: var(--color-background-inverse);
+    translate: 0 -50%;
+  }
+}
+
+/* ---------- Lesblok ---------- */
+.c-lesson-block {
+  --c-lesson-background: var(--color-background-accent);
+  --c-lesson-border: var(--color-border-accent);
+  --c-lesson-title: var(--color-text);
+  --c-lesson-meta: var(--color-text-subtle);
+  --c-lesson-time: var(--color-text-accent);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-050);
+  grid-row: var(--start) / var(--end);
+  overflow: hidden;
+  margin: var(--space-025);
+  padding: var(--space-100) var(--space-150);
+  border-left: var(--space-050) solid var(--c-lesson-border);
+  border-radius: var(--radius-200);
+  background-color: var(--c-lesson-background);
+
+  /* Labo: sterkere tint + volle accentlijn (en het woord "Labo", niet enkel kleur) */
+  &[data-type='labo'] {
+    --c-lesson-background: var(--color-background-accent-strong);
+    --c-lesson-border: var(--color-chart-accent);
+  }
+
+  &[data-type='test'] {
+    --c-lesson-background: var(--color-background-neutral);
+    --c-lesson-border: var(--color-text-subtle);
+    --c-lesson-time: var(--color-text-subtle);
+  }
+
+  /* Huidige les: hoofdkleur (accent voor wat moet opvallen) */
+  &[data-now='true'] {
+    --c-lesson-background: var(--color-background-brand);
+    --c-lesson-border: var(--color-background-brand-pressed);
+    --c-lesson-title: var(--color-text-on-brand);
+    --c-lesson-meta: var(--color-text-on-brand);
+    --c-lesson-time: var(--color-text-on-brand);
+  }
+}
+
+.c-lesson-block__time {
+  color: var(--c-lesson-time);
+}
+
+.c-lesson-block__title {
+  color: var(--c-lesson-title);
+}
+
+.c-lesson-block__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-150);
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-16);
+  color: var(--c-lesson-meta);
+
+  & > span {
+    display: inline-flex;
+    gap: var(--space-050);
+    align-items: center;
+  }
+
+  & svg {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+  }
+}

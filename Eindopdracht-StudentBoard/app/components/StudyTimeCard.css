@@ -1,0 +1,16 @@
+.c-study-time__kpi-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.c-study-time__kpi {
+  display: grid;
+  max-width: 10rem;
+}
+
+.c-study-time__figure {
+  padding-top: var(--space-200);
+}

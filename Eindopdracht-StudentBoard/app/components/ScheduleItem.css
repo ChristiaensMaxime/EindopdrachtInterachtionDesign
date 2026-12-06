@@ -1,0 +1,73 @@
+.c-schedule-list {
+  display: grid;
+  gap: var(--space-050);
+}
+
+.c-schedule-item {
+  --c-schedule-item-background: transparent;
+  --c-schedule-item-bar: var(--color-border-accent);
+
+  display: flex;
+  gap: var(--space-150);
+  padding: var(--space-150);
+  border-radius: var(--radius-300);
+  background-color: var(--c-schedule-item-background);
+
+  /* Les en de huidige les: volle accentlijn */
+  &[data-type='les'] {
+    --c-schedule-item-bar: var(--color-chart-accent);
+  }
+
+  &[data-now='true'] {
+    --c-schedule-item-background: var(--color-background-brand-subtle);
+    --c-schedule-item-bar: var(--color-chart-accent);
+  }
+}
+
+.c-schedule-item__time {
+  display: grid;
+  flex-shrink: 0;
+  align-content: start;
+  width: 2.75rem;
+}
+
+.c-schedule-item__bar {
+  flex-shrink: 0;
+  width: var(--space-050);
+  border-radius: var(--radius-full);
+  background-color: var(--c-schedule-item-bar);
+}
+
+.c-schedule-item__text {
+  display: grid;
+  gap: var(--space-050);
+  min-width: 0;
+}
+
+.c-schedule-item__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-100);
+  align-items: center;
+}
+
+.c-schedule-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-150);
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-20);
+  color: var(--color-text-subtle);
+
+  & > span {
+    display: inline-flex;
+    gap: var(--space-050);
+    align-items: center;
+  }
+
+  & svg {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+    color: var(--color-icon);
+  }
+}

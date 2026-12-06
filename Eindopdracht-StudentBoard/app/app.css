@@ -1,0 +1,8 @@
+/*
+ * app.css: tokens + globale stijlen.
+ * Component-CSS staat naast elke component (components/*.css).
+ */
+@import './styles/tokens.css';
+@import './styles/global.css';
+@import './styles/icon-motion.css';
+@import './styles/motion.css';

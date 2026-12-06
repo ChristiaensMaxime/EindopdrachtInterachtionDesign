@@ -1,0 +1,112 @@
+.p-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: var(--space-300);
+  align-items: stretch;
+}
+
+.p-results__kpi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-100);
+  align-items: baseline;
+}
+
+/* ---------- Tabel (desktop) ---------- */
+.p-results__table-wrap {
+  overflow-x: auto;
+}
+
+.p-results__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-20);
+
+  & th,
+  & td {
+    padding: var(--space-150);
+    border-bottom: var(--border-width-100) solid var(--color-border);
+    text-align: left;
+  }
+
+  & thead th {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-subtle);
+  }
+
+  & tbody th {
+    font-weight: var(--font-weight-semibold);
+  }
+}
+
+.p-results__course-link {
+  border-radius: var(--radius-100);
+
+  &:hover {
+    color: var(--color-text-brand);
+    text-decoration: underline;
+  }
+}
+
+.p-results__score[data-status='herkansing'] {
+  color: var(--color-text-warning);
+}
+
+/* Status in de tabel en de lijst */
+.c-course-status {
+  display: inline-flex;
+  gap: var(--space-100);
+  align-items: center;
+  font-weight: var(--font-weight-medium);
+
+  & svg {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+    color: var(--color-icon);
+  }
+
+  &[data-status='herkansing'] {
+    color: var(--color-text-warning);
+
+    & svg {
+      color: var(--color-icon-warning);
+    }
+  }
+}
+
+/* ---------- Lijst (mobiel) ---------- */
+.p-results__list {
+  display: grid;
+
+  & li + li {
+    border-top: var(--border-width-100) solid var(--color-border);
+  }
+}
+
+.p-results__row {
+  display: flex;
+  gap: var(--space-150);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-150) 0;
+}
+
+.p-results__row-text {
+  display: grid;
+  gap: var(--space-050);
+}
+
+.p-results__row-meta {
+  display: flex;
+  gap: var(--space-150);
+  align-items: center;
+  font-size: var(--font-size-xs);
+}
+
+@media (width < 48rem) {
+  .p-results {
+    gap: var(--space-200);
+  }
+}

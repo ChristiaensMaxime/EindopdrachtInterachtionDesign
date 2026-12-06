@@ -1,0 +1,123 @@
+/* De lijst is een container: het item past zich aan de kaartbreedte aan. */
+.c-deadline-list {
+  display: grid;
+  gap: var(--space-050);
+  container-type: inline-size;
+}
+
+.c-deadline {
+  --c-deadline-date-color: var(--color-text-accent);
+  --c-deadline-date-background: var(--color-background-accent);
+  --c-deadline-when-color: var(--color-text-subtle);
+  --c-deadline-background: transparent;
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: var(--space-200);
+  align-items: center;
+  padding: var(--space-150);
+  border-radius: var(--radius-300);
+  background-color: var(--c-deadline-background);
+  transition: background-color var(--duration-fast) var(--ease-out-quart);
+
+  &[data-status='te-laat'] {
+    --c-deadline-date-color: var(--color-text-danger);
+    --c-deadline-date-background: var(--color-background-danger-subtle);
+    --c-deadline-when-color: var(--color-text-danger);
+  }
+}
+
+.c-deadline--linked:hover {
+  --c-deadline-background: var(--color-background-surface-hover);
+}
+
+.c-deadline__date {
+  display: grid;
+  place-content: center;
+  width: var(--space-600);
+  height: var(--space-600);
+  border-radius: var(--radius-200);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  color: var(--c-deadline-date-color);
+  background-color: var(--c-deadline-date-background);
+}
+
+.c-deadline__weekday {
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-16);
+  letter-spacing: var(--font-letter-spacing-overline);
+  text-transform: uppercase;
+}
+
+.c-deadline__day {
+  font-size: var(--font-size-md);
+  line-height: var(--font-line-height-24);
+}
+
+.c-deadline__text {
+  display: grid;
+  gap: var(--space-025);
+}
+
+.c-deadline__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-100);
+  align-items: center;
+}
+
+.c-deadline__title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-20);
+}
+
+.c-deadline__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-100);
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-20);
+  color: var(--color-text-subtle);
+}
+
+.c-deadline__when {
+  color: var(--c-deadline-when-color);
+}
+
+.c-deadline__chevron {
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  color: var(--color-icon);
+}
+
+/* Layout=Compact (Figma): badge onder de titel op smalle kaarten */
+@container (width < 30rem) {
+  .c-deadline {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'date text chevron'
+      'date status chevron';
+    gap: var(--space-050) var(--space-150);
+    align-items: start;
+    padding: var(--space-100);
+  }
+
+  .c-deadline__date {
+    grid-area: date;
+  }
+
+  .c-deadline__text {
+    grid-area: text;
+  }
+
+  .c-deadline__status {
+    grid-area: status;
+  }
+
+  .c-deadline__chevron {
+    grid-area: chevron;
+    align-self: center;
+  }
+}

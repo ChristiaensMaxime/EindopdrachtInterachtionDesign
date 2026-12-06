@@ -1,0 +1,38 @@
+.c-chart-table {
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-20);
+
+  & summary {
+    width: fit-content;
+    border-radius: var(--radius-100);
+    color: var(--color-text-brand);
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  & table {
+    width: 100%;
+    margin-top: var(--space-100);
+    border-collapse: collapse;
+  }
+
+  & th,
+  & td {
+    padding: var(--space-050) 0;
+    border-bottom: var(--border-width-100) solid var(--color-border);
+    font-weight: var(--font-weight-regular);
+    text-align: left;
+  }
+
+  & thead th {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-subtle);
+  }
+
+  & td {
+    text-align: right;
+  }
+}

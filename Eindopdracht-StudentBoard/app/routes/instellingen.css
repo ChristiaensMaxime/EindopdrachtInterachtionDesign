@@ -1,0 +1,90 @@
+/* 1 kolom formulier (Figma "kolom · 1 kolom formulier") */
+.p-settings {
+  display: grid;
+  gap: var(--space-300);
+  max-width: 46.5rem;
+}
+
+.p-settings__form {
+  display: grid;
+  gap: var(--space-300);
+}
+
+.p-settings__fieldset {
+  display: grid;
+  gap: var(--space-150);
+  padding: 0;
+  border: 0;
+
+  & legend {
+    padding: 0;
+    margin-bottom: var(--space-150);
+  }
+}
+
+.p-settings__radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-100) var(--space-300);
+}
+
+.p-settings__divider {
+  border: 0;
+  border-top: var(--border-width-100) solid var(--color-border);
+}
+
+.p-settings__language {
+  width: 12rem;
+}
+
+/* ---------- Radio (Figma: Radio) ---------- */
+.c-radio {
+  display: inline-flex;
+  gap: var(--space-100);
+  align-items: center;
+  min-height: var(--size-control-md);
+  cursor: pointer;
+}
+
+/* Rond = radio (een checkbox wordt nooit rond vormgegeven). */
+.c-radio__control {
+  display: grid;
+  place-items: center;
+  appearance: none;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  margin: 0;
+  border: var(--border-width-200) solid var(--color-border-input);
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-input);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out-quart);
+
+  &::before {
+    content: '';
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: var(--radius-full);
+    background-color: var(--color-background-brand);
+    scale: 0;
+    transition: scale var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .c-radio:hover & {
+    border-color: var(--color-border-input-hover);
+  }
+
+  &:checked {
+    border-color: var(--color-background-brand);
+
+    &::before {
+      scale: 1;
+    }
+  }
+}
+
+@media (width < 48rem) {
+  .p-settings {
+    gap: var(--space-200);
+  }
+}

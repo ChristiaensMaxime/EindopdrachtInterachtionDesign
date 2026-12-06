@@ -1,0 +1,302 @@
+/*
+ * tokens.css: alle tokens van het design system.
+ * Namen = Figma variables: Figma "color/text/subtle" = CSS --color-text-subtle.
+ * Niveau 1 = base tokens (palet), niveau 2 = design tokens (semantisch).
+ * Componenten gebruiken enkel niveau 2 (→ les CSS Variables).
+ * Kleuren zijn gegenereerd uit tools/tokens.json (zelfde bron als Figma).
+ */
+
+:root {
+  /* Base tokens (palet, Figma-collectie "Base"). Alleen gebruiken in de design tokens hieronder. */
+  --gray-0: #ffffff;
+  --gray-50: #f5f7fa;
+  --gray-100: #ecf0f5;
+  --gray-200: #dce2ea;
+  --gray-300: #c2cbd7;
+  --gray-400: #848fa1;
+  --gray-500: #687589;
+  --gray-600: #4f5866;
+  --gray-700: #373c45;
+  --gray-800: #24272d;
+  --gray-900: #17191d;
+  --gray-950: #0e0f12;
+  --brand-100: #eaf2fc;
+  --brand-200: #cfe1f8;
+  --brand-300: #a2c4f0;
+  --brand-400: #6da2e7;
+  --brand-500: #2d75d5;
+  --brand-600: #2362b8;
+  --brand-700: #1b4e95;
+  --brand-800: #143b72;
+  --brand-900: #0e284e;
+  --red-100: #fdecec;
+  --red-300: #f5a3a6;
+  --red-400: #ee6e73;
+  --red-600: #cc2f35;
+  --red-700: #a51f25;
+  --red-800: #861a1f;
+  --red-900: #3d1517;
+  --green-100: #e5f6eb;
+  --green-300: #82d6a4;
+  --green-400: #4cbf7a;
+  --green-600: #1d8044;
+  --green-700: #166535;
+  --green-900: #0f2e1c;
+  --orange-100: #fff1e2;
+  --orange-300: #f8ba78;
+  --orange-400: #f29a41;
+  --orange-600: #b8600b;
+  --orange-700: #8f4a08;
+  --orange-900: #3a2309;
+  --shadow-light: #171f2c14;
+  --shadow-dark: #0306097a;
+  --shadow-light-subtle: #171f2c0d;
+  --shadow-dark-subtle: #03060959;
+}
+
+/* Design tokens: kleur, mode Light (standaard) */
+:root {
+  color-scheme: light;
+  --color-background: var(--gray-50);
+  --color-background-surface: var(--gray-0);
+  --color-background-surface-hover: var(--gray-50);
+  --color-background-input: var(--gray-0);
+  --color-background-neutral: var(--gray-100);
+  --color-background-neutral-hover: var(--gray-200);
+  --color-background-brand: var(--brand-500);
+  --color-background-brand-hover: var(--brand-600);
+  --color-background-brand-pressed: var(--brand-700);
+  --color-background-danger: var(--red-600);
+  --color-background-danger-hover: var(--red-700);
+  --color-background-danger-pressed: var(--red-800);
+  --color-background-brand-subtle: var(--brand-100);
+  --color-background-danger-subtle: var(--red-100);
+  --color-background-success-subtle: var(--green-100);
+  --color-background-warning-subtle: var(--orange-100);
+  --color-background-disabled: var(--gray-100);
+  --color-background-neutral-pressed: var(--gray-300);
+  --color-background-inverse: var(--gray-900);
+  --color-background-accent: var(--brand-100);
+  --color-background-accent-strong: var(--brand-200);
+  --color-text-accent: var(--brand-700);
+  --color-icon-accent: var(--brand-600);
+  --color-border-accent: var(--brand-300);
+  --color-text: var(--gray-900);
+  --color-text-subtle: var(--gray-600);
+  --color-text-subtlest: var(--gray-500);
+  --color-text-brand: var(--brand-600);
+  --color-text-on-brand: var(--gray-0);
+  --color-text-on-danger: var(--gray-0);
+  --color-text-danger: var(--red-700);
+  --color-text-success: var(--green-700);
+  --color-text-warning: var(--orange-700);
+  --color-text-disabled: var(--gray-400);
+  --color-text-inverse: var(--gray-0);
+  --color-icon: var(--gray-600);
+  --color-icon-brand: var(--brand-500);
+  --color-icon-danger: var(--red-600);
+  --color-icon-success: var(--green-600);
+  --color-icon-warning: var(--orange-600);
+  --color-border: var(--gray-200);
+  --color-border-avatar: var(--gray-200);
+  --color-border-input: var(--gray-400);
+  --color-border-input-hover: var(--gray-600);
+  --color-border-brand: var(--brand-500);
+  --color-border-focus: var(--brand-500);
+  --color-border-danger: var(--red-600);
+  --color-chart-accent: var(--brand-500);
+  --color-chart-context: var(--gray-500);
+  --color-chart-track: var(--gray-100);
+  --color-chart-grid: var(--gray-200);
+  --color-shadow: var(--shadow-light);
+  --color-shadow-subtle: var(--shadow-light-subtle);
+}
+
+/* Mode Dark: systeem (tenzij de gebruiker Licht koos) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-background: var(--gray-950);
+    --color-background-surface: var(--gray-900);
+    --color-background-surface-hover: var(--gray-800);
+    --color-background-input: var(--gray-950);
+    --color-background-neutral: var(--gray-800);
+    --color-background-neutral-hover: var(--gray-700);
+    --color-background-brand: var(--brand-500);
+    --color-background-brand-hover: var(--brand-600);
+    --color-background-brand-pressed: var(--brand-700);
+    --color-background-danger: var(--red-600);
+    --color-background-danger-hover: var(--red-700);
+    --color-background-danger-pressed: var(--red-800);
+    --color-background-brand-subtle: var(--brand-900);
+    --color-background-danger-subtle: var(--red-900);
+    --color-background-success-subtle: var(--green-900);
+    --color-background-warning-subtle: var(--orange-900);
+    --color-background-disabled: var(--gray-800);
+    --color-background-neutral-pressed: var(--gray-600);
+    --color-background-inverse: var(--gray-50);
+    --color-background-accent: var(--brand-900);
+    --color-background-accent-strong: var(--brand-800);
+    --color-text-accent: var(--brand-200);
+    --color-icon-accent: var(--brand-300);
+    --color-border-accent: var(--brand-600);
+    --color-text: var(--gray-50);
+    --color-text-subtle: var(--gray-300);
+    --color-text-subtlest: var(--gray-400);
+    --color-text-brand: var(--brand-300);
+    --color-text-on-brand: var(--gray-0);
+    --color-text-on-danger: var(--gray-0);
+    --color-text-danger: var(--red-300);
+    --color-text-success: var(--green-300);
+    --color-text-warning: var(--orange-300);
+    --color-text-disabled: var(--gray-600);
+    --color-text-inverse: var(--gray-900);
+    --color-icon: var(--gray-300);
+    --color-icon-brand: var(--brand-400);
+    --color-icon-danger: var(--red-400);
+    --color-icon-success: var(--green-400);
+    --color-icon-warning: var(--orange-400);
+    --color-border: var(--gray-800);
+    --color-border-avatar: var(--gray-700);
+    --color-border-input: var(--gray-500);
+    --color-border-input-hover: var(--gray-300);
+    --color-border-brand: var(--brand-400);
+    --color-border-focus: var(--brand-400);
+    --color-border-danger: var(--red-400);
+    --color-chart-accent: var(--brand-400);
+    --color-chart-context: var(--gray-500);
+    --color-chart-track: var(--gray-800);
+    --color-chart-grid: var(--gray-800);
+    --color-shadow: var(--shadow-dark);
+    --color-shadow-subtle: var(--shadow-dark-subtle);
+  }
+}
+
+/* Mode Dark: expliciet gekozen in Instellingen */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: var(--gray-950);
+  --color-background-surface: var(--gray-900);
+  --color-background-surface-hover: var(--gray-800);
+  --color-background-input: var(--gray-950);
+  --color-background-neutral: var(--gray-800);
+  --color-background-neutral-hover: var(--gray-700);
+  --color-background-brand: var(--brand-500);
+  --color-background-brand-hover: var(--brand-600);
+  --color-background-brand-pressed: var(--brand-700);
+  --color-background-danger: var(--red-600);
+  --color-background-danger-hover: var(--red-700);
+  --color-background-danger-pressed: var(--red-800);
+  --color-background-brand-subtle: var(--brand-900);
+  --color-background-danger-subtle: var(--red-900);
+  --color-background-success-subtle: var(--green-900);
+  --color-background-warning-subtle: var(--orange-900);
+  --color-background-disabled: var(--gray-800);
+  --color-background-neutral-pressed: var(--gray-600);
+  --color-background-inverse: var(--gray-50);
+  --color-background-accent: var(--brand-900);
+  --color-background-accent-strong: var(--brand-800);
+  --color-text-accent: var(--brand-200);
+  --color-icon-accent: var(--brand-300);
+  --color-border-accent: var(--brand-600);
+  --color-text: var(--gray-50);
+  --color-text-subtle: var(--gray-300);
+  --color-text-subtlest: var(--gray-400);
+  --color-text-brand: var(--brand-300);
+  --color-text-on-brand: var(--gray-0);
+  --color-text-on-danger: var(--gray-0);
+  --color-text-danger: var(--red-300);
+  --color-text-success: var(--green-300);
+  --color-text-warning: var(--orange-300);
+  --color-text-disabled: var(--gray-600);
+  --color-text-inverse: var(--gray-900);
+  --color-icon: var(--gray-300);
+  --color-icon-brand: var(--brand-400);
+  --color-icon-danger: var(--red-400);
+  --color-icon-success: var(--green-400);
+  --color-icon-warning: var(--orange-400);
+  --color-border: var(--gray-800);
+  --color-border-avatar: var(--gray-700);
+  --color-border-input: var(--gray-500);
+  --color-border-input-hover: var(--gray-300);
+  --color-border-brand: var(--brand-400);
+  --color-border-focus: var(--brand-400);
+  --color-border-danger: var(--red-400);
+  --color-chart-accent: var(--brand-400);
+  --color-chart-context: var(--gray-500);
+  --color-chart-track: var(--gray-800);
+  --color-chart-grid: var(--gray-800);
+  --color-shadow: var(--shadow-dark);
+  --color-shadow-subtle: var(--shadow-dark-subtle);
+}
+
+/* Design tokens: alles behalve kleur (geen modes) */
+:root {
+  /* Spacing (Atlassian-schaal, baseline grid van 4px). rem = respecteert de lettergrootte van de browser. */
+  --space-0: 0;
+  --space-025: 0.125rem; /* 2px */
+  --space-050: 0.25rem; /* 4px */
+  --space-100: 0.5rem; /* 8px */
+  --space-150: 0.75rem; /* 12px */
+  --space-200: 1rem; /* 16px */
+  --space-300: 1.5rem; /* 24px */
+  --space-400: 2rem; /* 32px */
+  --space-600: 3rem; /* 48px */
+  --space-800: 4rem; /* 64px */
+
+  /* Radius */
+  --radius-100: 0.25rem;
+  --radius-200: 0.5rem;
+  --radius-300: 0.75rem;
+  --radius-400: 1rem;
+  --radius-full: 999px;
+
+  /* Border width */
+  --border-width-100: 1px;
+  --border-width-200: 2px;
+
+  /* Sizes */
+  --size-control-md: 2.5rem; /* 40px: knoppen, inputs */
+  --size-sidebar: 15.5rem; /* 248px */
+  --size-sidebar-collapsed: 5rem; /* 80px: rail */
+  --size-icon-sm: 1rem;
+  --size-icon-md: 1.25rem;
+
+  /* Typografie: Outfit, modular scale 12 · 14 · 16 · 20 · 24 · 32 · 42 */
+  --font-family-sans: 'Outfit', system-ui, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.625rem;
+  --font-line-height-16: 1rem;
+  --font-line-height-20: 1.25rem;
+  --font-line-height-24: 1.5rem;
+  --font-line-height-28: 1.75rem;
+  --font-line-height-32: 2rem;
+  --font-line-height-40: 2.5rem;
+  --font-line-height-48: 3rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-letter-spacing-overline: 0.06em; /* Figma: 6% */
+
+  /* Elevation (schaduw getint met de hue, licht van boven) */
+  --elevation-100:
+    0 1px 2px var(--color-shadow-subtle), 0 2px 6px var(--color-shadow-subtle);
+  --elevation-200: 0 2px 4px var(--color-shadow), 0 8px 24px var(--color-shadow);
+
+  /* Opacity */
+  --opacity-dimmed: 0.4; /* grafiek: bars die niet gehighlight zijn */
+  --opacity-disabled: 0.5;
+
+  /* Motion (les Micro interactions) */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-stagger: 60ms;
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-quart: cubic-bezier(0.5, 0, 0.75, 0);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+}

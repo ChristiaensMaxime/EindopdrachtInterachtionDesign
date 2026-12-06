@@ -1,0 +1,81 @@
+/*
+ * icon-motion.css: kleine animaties op iconen (les Micro interactions).
+ *
+ * Trigger:  hover of focus op de link/knop rond het icoon.
+ * Rules:    het icoon beweegt in de richting van wat de knop doet
+ *           (verder → naar rechts, terug → naar links, sluiten → draait).
+ * Feedback: een korte beweging van 150 ms, ease-out, zonder bounce, want
+ *           deze knoppen worden tientallen keren per dag gebruikt.
+ * Modes:    reduced motion → motion.css zet alle transitions en animaties uit.
+ *
+ * Zo werkt het: de parent (:is(a, button)) krijgt de state, het icoon (child)
+ * beslist hoe het beweegt. De transition staat op de begintoestand, dan
+ * animeert het icoon ook terug als je de muis weghaalt.
+ */
+
+.icon-forward,
+.icon-back,
+.icon-turn,
+.icon-tilt {
+  transition:
+    translate var(--duration-fast) var(--ease-out-quart),
+    rotate var(--duration-fast) var(--ease-out-quart);
+}
+
+/* Verder (chevron of pijl naar rechts): schuift 4px vooruit. */
+:is(a, button):is(:hover, :focus-visible) .icon-forward {
+  translate: var(--space-050) 0;
+}
+
+/* Terug (chevron naar links): schuift 4px achteruit. */
+:is(a, button):is(:hover, :focus-visible) .icon-back {
+  translate: calc(var(--space-050) * -1) 0;
+}
+
+/* Sluiten, wissen, toevoegen (X, +) en het tandwiel: kwartslag draaien.
+   X, + en het tandwiel zien er na 90° hetzelfde uit, dus het eindbeeld blijft rustig. */
+:is(a, button):is(:hover, :focus-visible) .icon-turn {
+  rotate: 90deg;
+}
+
+/* Logo: de baret kantelt even, alsof je hem opgooit. */
+:is(a, button):is(:hover, :focus-visible) .icon-tilt {
+  rotate: -12deg;
+}
+
+/* Meldingen: de bel slingert één keer heen en weer, vanaf het ophangpunt. */
+@keyframes icon-ring {
+  20% {
+    rotate: 14deg;
+  }
+  40% {
+    rotate: -10deg;
+  }
+  60% {
+    rotate: 6deg;
+  }
+  80% {
+    rotate: -3deg;
+  }
+}
+
+.icon-ring {
+  transform-origin: 50% 10%;
+}
+
+:is(a, button):is(:hover, :focus-visible) .icon-ring {
+  /* 2 × 300 ms = 600 ms: de bovengrens voor UI, want het zijn 4 slingers. */
+  animation: icon-ring calc(var(--duration-normal) * 2) var(--ease-out-quart);
+}
+
+/* Bevestiging (bv. "taak afgevinkt"): het vinkje verschijnt met een kleine pop. */
+@keyframes icon-pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+.icon-pop {
+  animation: icon-pop var(--duration-normal) var(--ease-out-quart);
+}

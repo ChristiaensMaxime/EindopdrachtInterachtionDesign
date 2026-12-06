@@ -1,0 +1,12 @@
+[
+  { "id": "d1", "title": "Opdracht recursie & lijsten", "courseId": "programming-fundamentals", "due": "2026-12-02T23:59:00", "submittedAt": null },
+  { "id": "d2", "title": "Labo 7: REST API met authenticatie", "courseId": "full-stack-development", "due": "2026-12-04T12:00:00", "submittedAt": null },
+  { "id": "d3", "title": "Verslag sensormetingen", "courseId": "embedded-systems", "due": "2026-12-08T17:00:00", "submittedAt": null },
+  { "id": "d4", "title": "Eindopdracht deel 1: Figma design", "courseId": "interaction-design", "due": "2026-12-11T23:59:00", "submittedAt": null },
+  { "id": "d5", "title": "Subnetting-opdracht", "courseId": "computer-networks", "due": "2026-12-14T18:00:00", "submittedAt": null },
+  { "id": "d6", "title": "Eindopdracht deel 2: React frontend", "courseId": "interaction-design", "due": "2027-01-15T23:59:00", "submittedAt": null },
+  { "id": "d7", "title": "Quiz Docker & containers", "courseId": "cloud-services", "due": "2026-11-30T23:59:00", "submittedAt": "2026-11-30T16:20:00" },
+  { "id": "d8", "title": "Labo 6: formulieren & validatie", "courseId": "full-stack-development", "due": "2026-11-27T12:00:00", "submittedAt": "2026-11-27T09:41:00" },
+  { "id": "d9", "title": "Persona & user flow", "courseId": "interaction-design", "due": "2026-11-20T23:59:00", "submittedAt": "2026-11-20T21:05:00" },
+  { "id": "d10", "title": "Contrastanalyse kleurenpalet", "courseId": "interaction-design", "due": "2026-10-30T23:59:00", "submittedAt": "2026-10-30T18:30:00" }
+]

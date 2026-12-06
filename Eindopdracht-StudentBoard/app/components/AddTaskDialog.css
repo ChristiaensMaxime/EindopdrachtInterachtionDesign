@@ -1,0 +1,61 @@
+.c-dialog {
+  width: min(28rem, 100% - var(--space-400));
+  margin: auto;
+  padding: var(--space-300);
+  border: var(--border-width-100) solid var(--color-border);
+  border-radius: var(--radius-400);
+  color: var(--color-text);
+  background-color: var(--color-background-surface);
+  box-shadow: var(--elevation-200);
+
+  &::backdrop {
+    background-color: color-mix(
+      in srgb,
+      var(--color-background-inverse) 40%,
+      transparent
+    );
+  }
+
+  /* Binnenkomen: ease-out. @starting-style = de stijl vlak voor het openen. */
+  &[open] {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity var(--duration-normal) var(--ease-out-quart),
+      translate var(--duration-normal) var(--ease-out-quart);
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 var(--space-200);
+    }
+  }
+}
+
+.c-dialog__form {
+  display: grid;
+  gap: var(--space-200);
+}
+
+.c-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.c-dialog__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+
+  & > .c-field:first-child {
+    flex: 1 1 12rem;
+  }
+}
+
+.c-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-150);
+  justify-content: flex-end;
+  padding-top: var(--space-100);
+}

@@ -1,0 +1,105 @@
+.c-task {
+  --c-task-background: transparent;
+  --c-task-title-color: var(--color-text);
+
+  display: flex;
+  gap: var(--space-150);
+  align-items: flex-start;
+  padding: var(--space-100);
+  border-radius: var(--radius-200);
+  background-color: var(--c-task-background);
+  cursor: pointer;
+  /* transition op de initiële state: werkt in beide richtingen */
+  transition: background-color var(--duration-fast) var(--ease-out-quart);
+
+  &:hover {
+    --c-task-background: var(--color-background-surface-hover);
+
+    & .c-task__checkbox:not(:checked) {
+      border-color: var(--color-border-input-hover);
+    }
+  }
+
+  /* Afgevinkt: titel streept door en dimt */
+  &:has(:checked) {
+    --c-task-title-color: var(--color-text-subtle);
+  }
+}
+
+.c-task__box {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  margin-top: var(--space-025);
+  transition: scale var(--duration-fast) var(--ease-out-quart);
+
+  /* Ingedrukt (de hele rij is het label): vakje + vinkje veren samen in. */
+  .c-task:active & {
+    scale: 0.9;
+  }
+}
+
+/* Native checkbox, eigen vormgeving (blijft een echte checkbox voor AT en toetsenbord) */
+.c-task__checkbox {
+  appearance: none;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  border: var(--border-width-200) solid var(--color-border-input);
+  border-radius: var(--radius-100);
+  background-color: var(--color-background-input);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-quart),
+    border-color var(--duration-fast) var(--ease-out-quart);
+
+  &:checked {
+    border-color: var(--color-background-brand);
+    background-color: var(--color-background-brand);
+  }
+}
+
+.c-task__check {
+  position: absolute;
+  inset: 0;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  pointer-events: none;
+
+  & path {
+    fill: none;
+    stroke: var(--color-text-on-brand);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 200ms var(--ease-out-quart);
+  }
+}
+
+/* Vinkje tekent in (200 ms ease-out). Reduced motion: meteen de eindstaat. */
+.c-task__checkbox:checked + .c-task__check path {
+  stroke-dashoffset: 0;
+}
+
+.c-task__text {
+  display: grid;
+  min-width: 0;
+}
+
+.c-task__title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-20);
+  color: var(--c-task-title-color);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  transition:
+    color var(--duration-fast) var(--ease-out-quart),
+    text-decoration-color var(--duration-fast) var(--ease-out-quart);
+
+  .c-task:has(:checked) & {
+    text-decoration-line: line-through;
+    text-decoration-color: currentColor;
+  }
+}

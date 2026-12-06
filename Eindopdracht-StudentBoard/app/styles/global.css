@@ -1,0 +1,327 @@
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-20);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+}
+
+input,
+button,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: break-word;
+}
+
+/* ---------- Text styles (= Figma local text styles, type scale) ---------- */
+.text-display {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-48);
+}
+.text-heading-2xl {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-40);
+}
+.text-heading-lg {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-32);
+}
+.text-heading-md {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-28);
+}
+.text-heading-sm {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-24);
+}
+.text-label-md {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-20);
+}
+.text-label-md-strong {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-20);
+}
+.text-label-sm {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-16);
+}
+.text-label-sm-strong {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-16);
+}
+.text-overline {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-16);
+  letter-spacing: var(--font-letter-spacing-overline);
+  text-transform: uppercase;
+}
+.text-body-md {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-line-height-20);
+}
+.text-body-sm {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-line-height-20);
+}
+.text-subtle {
+  color: var(--color-text-subtle);
+}
+
+/* ---------- Toegankelijkheid ---------- */
+
+/* Zichtbaar voor screen readers, niet op het scherm. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus ring op alles wat klikbaar is (≥ 3:1, zie contrastrapport). */
+:focus-visible {
+  outline: var(--border-width-200) solid var(--color-border-focus);
+  outline-offset: var(--border-width-200);
+}
+
+/* h1 krijgt focus na een paginawissel, maar is zelf niet interactief. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: var(--space-200);
+  left: var(--space-200);
+  padding: var(--space-100) var(--space-200);
+  border-radius: var(--radius-200);
+  color: var(--color-text-on-brand);
+  background-color: var(--color-background-brand);
+  translate: 0 -200%;
+
+  &:focus-visible {
+    translate: 0 0;
+  }
+}
+
+abbr[title] {
+  text-decoration: none;
+}
+
+/* ---------- Knoppen (Figma component "Button") ---------- */
+.c-button {
+  --c-button-background: var(--color-background-neutral);
+  --c-button-color: var(--color-text);
+  --c-button-background-hover: var(--color-background-neutral-hover);
+  --c-button-background-pressed: var(--color-background-neutral-pressed);
+
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--space-100);
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-control-md);
+  padding: 0 var(--space-200);
+  border: 0;
+  border-radius: var(--radius-200);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-20);
+  color: var(--c-button-color);
+  background-color: var(--c-button-background);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out-quart);
+
+  & svg {
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
+  }
+
+  &:hover {
+    background-color: var(--c-button-background-hover);
+  }
+
+  &:active {
+    background-color: var(--c-button-background-pressed);
+  }
+
+  &:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.c-button--primary {
+  --c-button-background: var(--color-background-brand);
+  --c-button-color: var(--color-text-on-brand);
+  --c-button-background-hover: var(--color-background-brand-hover);
+  --c-button-background-pressed: var(--color-background-brand-pressed);
+}
+
+.c-button--danger {
+  --c-button-background: var(--color-background-danger);
+  --c-button-color: var(--color-text-on-danger);
+  --c-button-background-hover: var(--color-background-danger-hover);
+  --c-button-background-pressed: var(--color-background-danger-pressed);
+}
+
+.c-button--ghost {
+  --c-button-background: transparent;
+  --c-button-color: var(--color-text-brand);
+  --c-button-background-hover: var(--color-background-neutral);
+  --c-button-background-pressed: var(--color-background-neutral-hover);
+}
+
+.c-button--block {
+  width: 100%;
+}
+
+/* Icon-only knop, 40×40 klikvlak (Figma "IconButton") */
+.c-icon-button {
+  position: relative;
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+  border: 0;
+  border-radius: var(--radius-200);
+  color: var(--color-icon);
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out-quart);
+
+  & svg {
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
+  }
+
+  &:hover {
+    background-color: var(--color-background-neutral);
+  }
+
+  &:active {
+    background-color: var(--color-background-neutral-hover);
+  }
+}
+
+/* Teller-badge op een icon (bv. bell met 2 ongelezen) */
+.c-count-badge {
+  position: absolute;
+  top: var(--space-050);
+  left: 1.375rem;
+  display: grid;
+  place-items: center;
+  min-width: var(--space-200);
+  height: var(--space-200);
+  padding: 0 var(--space-050);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-16);
+  color: var(--color-text-on-brand);
+  background-color: var(--color-background-brand);
+}
+
+/* Tekstlink met pijl (Figma "Link"): onderlijnd bij hover = link */
+.c-link {
+  --c-link-arrow-translate: 0;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--space-050);
+  align-items: center;
+  padding: 0 var(--space-025);
+  border-radius: var(--radius-100);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-brand);
+
+  & svg {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+    translate: var(--c-link-arrow-translate) 0;
+    transition: translate var(--duration-fast) var(--ease-out-quart);
+  }
+
+  &:hover {
+    --c-link-arrow-translate: var(--space-050);
+
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Ook met het toetsenbord beweegt de pijl mee. */
+  &:focus-visible {
+    --c-link-arrow-translate: var(--space-050);
+  }
+}
+
+/* ---------- Fout- en laadpagina ---------- */
+.error-page,
+.hydrate-fallback {
+  display: grid;
+  gap: var(--space-200);
+  max-width: 40rem;
+  padding: var(--space-400);
+
+  & pre {
+    overflow-x: auto;
+    padding: var(--space-200);
+    border-radius: var(--radius-200);
+    background-color: var(--color-background-neutral);
+  }
+}

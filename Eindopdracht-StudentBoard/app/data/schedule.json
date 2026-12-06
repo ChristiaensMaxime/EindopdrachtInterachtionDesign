@@ -1,0 +1,16 @@
+[
+  { "id": "s1", "courseId": "full-stack-development", "day": 0, "start": "08:45", "end": "10:45", "type": "les", "room": "B.3.10" },
+  { "id": "s2", "courseId": "cloud-services", "day": 0, "start": "11:00", "end": "12:30", "type": "labo", "room": "B.2.14" },
+  { "id": "s3", "courseId": "embedded-systems", "day": 0, "start": "13:45", "end": "15:45", "type": "labo", "room": "A.2.05" },
+  { "id": "s4", "courseId": "programming-fundamentals", "day": 1, "start": "08:45", "end": "10:45", "type": "les", "room": "A.0.03" },
+  { "id": "s5", "courseId": "interaction-design", "day": 1, "start": "11:00", "end": "12:30", "type": "labo", "room": "B.2.08", "topic": "Figma auto layout" },
+  { "id": "s6", "courseId": "cloud-services", "day": 1, "start": "13:45", "end": "16:45", "type": "les", "room": "B.1.01" },
+  { "id": "s7", "courseId": "full-stack-development", "day": 2, "start": "08:45", "end": "11:45", "type": "labo", "room": "B.3.12" },
+  { "id": "s8", "courseId": "computer-networks", "day": 2, "start": "13:45", "end": "15:15", "type": "labo", "room": "A.1.20" },
+  { "id": "s9", "courseId": "interaction-design", "day": 3, "start": "08:45", "end": "10:45", "type": "les", "room": "B.2.08", "topic": "Micro interactions" },
+  { "id": "s10", "courseId": "programming-fundamentals", "day": 3, "start": "11:00", "end": "12:30", "type": "labo", "room": "A.1.14" },
+  { "id": "s11", "courseId": "full-stack-development", "day": 3, "start": "13:45", "end": "15:45", "type": "labo", "room": "B.3.12" },
+  { "id": "s12", "courseId": "computer-networks", "day": 3, "start": "16:00", "end": "17:00", "type": "les", "room": "A.1.20" },
+  { "id": "s13", "courseId": "embedded-systems", "day": 4, "start": "08:45", "end": "10:45", "type": "les", "room": "A.2.05" },
+  { "id": "s14", "courseId": "cloud-services", "day": 4, "start": "13:45", "end": "14:45", "type": "test", "room": "B.1.01", "onlyThisWeek": true }
+]

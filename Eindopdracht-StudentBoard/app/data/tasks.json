@@ -1,0 +1,5 @@
+[
+  { "id": "t1", "title": "Moodboard afwerken", "courseId": "interaction-design", "minutes": 45, "done": true },
+  { "id": "t2", "title": "Contrast checken in dark mode", "courseId": "interaction-design", "minutes": 25, "done": false },
+  { "id": "t3", "title": "Labo 7: endpoints testen", "courseId": "full-stack-development", "minutes": 50, "done": false }
+]

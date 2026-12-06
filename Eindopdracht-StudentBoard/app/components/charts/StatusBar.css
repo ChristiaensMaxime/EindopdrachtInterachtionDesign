@@ -1,0 +1,56 @@
+.c-status-bar {
+  display: grid;
+  gap: var(--space-150);
+}
+
+.c-status-bar__track {
+  display: flex;
+  gap: var(--space-025);
+  height: 0.625rem;
+}
+
+.c-status-bar__segment {
+  flex-basis: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--color-chart-context);
+
+  &[data-status='te-laat'] {
+    background-color: var(--color-icon-danger);
+  }
+
+  &[data-status='ingediend'] {
+    background-color: var(--color-icon-success);
+  }
+}
+
+.c-status-bar__legend {
+  display: grid;
+  gap: var(--space-100);
+
+  & li {
+    display: flex;
+    gap: var(--space-100);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* De badge hier zonder vlak: het label staat naast de bar */
+  & .c-status-badge {
+    padding: 0;
+    font-size: var(--font-size-sm);
+    line-height: var(--font-line-height-20);
+    color: var(--color-text);
+    background-color: transparent;
+  }
+}
+
+.c-status-bar__legend--inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+
+  & li {
+    justify-content: flex-start;
+    gap: var(--space-050);
+  }
+}

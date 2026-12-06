@@ -1,0 +1,122 @@
+.p-news-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+}
+
+.p-news {
+  display: grid;
+  grid-template-columns: minmax(16rem, 2fr) minmax(0, 3fr);
+  gap: var(--space-300);
+  align-items: start;
+}
+
+.p-news__items {
+  display: grid;
+  gap: var(--space-050);
+}
+
+/* ---------- Item in de lijst ---------- */
+.c-announcement {
+  --c-announcement-background: transparent;
+  --c-announcement-weight: var(--font-weight-medium);
+  --c-announcement-color: var(--color-text-subtle);
+
+  display: grid;
+  grid-template-columns: var(--space-150) 1fr;
+  gap: var(--space-050) var(--space-150);
+  padding: var(--space-150);
+  border-radius: var(--radius-300);
+  background-color: var(--c-announcement-background);
+  transition: background-color var(--duration-fast) var(--ease-out-quart);
+
+  &:hover {
+    --c-announcement-background: var(--color-background-surface-hover);
+  }
+
+  /* Ongelezen: stip + SemiBold + donkerder tekst (niet enkel kleur) */
+  &[data-unread='true'] {
+    --c-announcement-weight: var(--font-weight-semibold);
+    --c-announcement-color: var(--color-text);
+  }
+
+  &[aria-current='page'] {
+    --c-announcement-background: var(--color-background-brand-subtle);
+  }
+}
+
+.c-announcement__dot {
+  align-self: start;
+  width: var(--space-100);
+  height: var(--space-100);
+  margin-top: var(--space-050);
+  border-radius: var(--radius-full);
+
+  [data-unread='true'] > & {
+    background-color: var(--color-icon-brand);
+  }
+}
+
+.c-announcement__title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--c-announcement-weight);
+  line-height: var(--font-line-height-20);
+  color: var(--c-announcement-color);
+}
+
+.c-announcement__meta {
+  grid-column: 2;
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-16);
+  color: var(--color-text-subtle);
+}
+
+/* Desktop, nog niets gekozen */
+.p-news__empty {
+  display: grid;
+  gap: var(--space-150);
+  justify-items: center;
+  padding: var(--space-600) var(--space-300);
+  border: var(--border-width-100) dashed var(--color-border);
+  border-radius: var(--radius-400);
+  text-align: center;
+
+  & svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-icon);
+  }
+}
+
+@media (width < 64rem) {
+  .p-news {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Mobiel: lijst óf detail. Met een detail open verdwijnt de lijst;
+   de h1 blijft bestaan voor screen readers. */
+@media (width < 48rem) {
+  .p-news-page,
+  .p-news {
+    gap: var(--space-200);
+  }
+
+  .p-news-page[data-detail='true'] {
+    & .p-news__list {
+      display: none;
+    }
+
+    & .c-page-header {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  .p-news-page[data-detail='false'] .p-news__detail {
+    display: none;
+  }
+}

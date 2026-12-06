@@ -1,0 +1,123 @@
+.p-schedule {
+  display: grid;
+  gap: var(--space-200);
+  padding: var(--space-300);
+  border: var(--border-width-100) solid var(--color-border);
+  border-radius: var(--radius-400);
+  background-color: var(--color-background-surface);
+  box-shadow: var(--elevation-100);
+}
+
+.p-schedule__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-150);
+  align-items: center;
+}
+
+/* ---------- Week ---------- */
+.p-schedule__week {
+  display: grid;
+  grid-template-columns: 3rem repeat(5, minmax(7rem, 1fr));
+  gap: var(--space-200) var(--space-100);
+  overflow-x: auto;
+}
+
+.p-schedule__day-header {
+  display: grid;
+  gap: var(--space-025);
+  padding: var(--space-100) var(--space-150);
+  border-radius: var(--radius-200);
+
+  & .text-overline {
+    color: var(--color-text-subtle);
+  }
+
+  /* Vandaag: vlak + label + kleur (niet enkel kleur) */
+  &[data-today='true'] {
+    color: var(--color-text-brand);
+    background-color: var(--color-background-brand-subtle);
+
+    & .text-overline {
+      color: var(--color-text-brand);
+    }
+  }
+}
+
+/* ---------- Dag ---------- */
+.p-schedule__day-view {
+  display: grid;
+  gap: var(--space-200);
+}
+
+.p-schedule__strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-050);
+}
+
+.p-schedule__strip-day {
+  --c-strip-background: transparent;
+  --c-strip-color: var(--color-text);
+
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-025);
+  padding: var(--space-100) 0 var(--space-150);
+  border: 0;
+  border-radius: var(--radius-300);
+  color: var(--c-strip-color);
+  background-color: var(--c-strip-background);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out-quart);
+
+  & .text-label-sm {
+    text-transform: uppercase;
+  }
+
+  &:hover {
+    --c-strip-background: var(--color-background-neutral);
+  }
+
+  &[data-today='true'] {
+    --c-strip-color: var(--color-text-brand);
+  }
+
+  &[aria-pressed='true'] {
+    --c-strip-background: var(--color-background-brand);
+    --c-strip-color: var(--color-text-on-brand);
+  }
+}
+
+.p-schedule__dot {
+  position: absolute;
+  bottom: var(--space-050);
+  width: var(--space-050);
+  height: var(--space-050);
+  border-radius: var(--radius-full);
+  background-color: currentColor;
+}
+
+.p-schedule__day-title {
+  display: flex;
+  gap: var(--space-150);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.p-schedule__single {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: var(--space-100);
+}
+
+@media (width < 48rem) {
+  .p-schedule {
+    padding: var(--space-200);
+  }
+
+  .p-schedule__actions {
+    justify-content: space-between;
+  }
+}

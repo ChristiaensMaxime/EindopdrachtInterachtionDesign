@@ -1,0 +1,79 @@
+/* Wat samenhoort mag inline; veldbreedte = verwachte invoer. */
+.c-deadline-filter {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1.6fr) minmax(9rem, 1fr) minmax(9rem, 1fr);
+  gap: var(--space-150) var(--space-200);
+  align-items: end;
+}
+
+.c-deadline-filter__count {
+  grid-column: 1 / -1;
+}
+
+.c-search-input {
+  position: relative;
+}
+
+.c-search-input__icon {
+  position: absolute;
+  top: 50%;
+  left: var(--space-150);
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  color: var(--color-icon);
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+/* Dubbele class: wint van de algemene padding van .c-field__control,
+   ongeacht de volgorde waarin de CSS-bestanden geladen worden. */
+.c-field__control.c-search-input__control {
+  padding-inline: calc(var(--space-150) + var(--size-icon-md) + var(--space-100))
+    var(--space-600);
+
+  /* Eigen wis-knop i.p.v. de browserversie (die is niet overal toegankelijk) */
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+
+.c-search-input__clear {
+  position: absolute;
+  top: 50%;
+  right: var(--space-050);
+  display: grid;
+  place-items: center;
+  width: var(--space-400);
+  height: var(--space-400);
+  border: 0;
+  border-radius: var(--radius-100);
+  color: var(--color-icon);
+  background-color: transparent;
+  translate: 0 -50%;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--color-background-neutral);
+  }
+
+  & svg {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+  }
+}
+
+@container (width < 36rem) {
+  .c-deadline-filter {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .c-deadline-filter__search {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (width < 22rem) {
+  .c-deadline-filter {
+    grid-template-columns: 1fr;
+  }
+}

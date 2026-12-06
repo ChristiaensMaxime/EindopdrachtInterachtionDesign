@@ -1,0 +1,100 @@
+[
+  {
+    "id": "a1",
+    "title": "Lokaalwijziging: labo Full Stack Development vandaag in B.3.12",
+    "source": "Full Stack Development",
+    "courseId": "full-stack-development",
+    "author": "J. Maes",
+    "date": "2026-12-03T09:14:00",
+    "read": false,
+    "body": [
+      "Beste studenten,",
+      "Het labo van vandaag (13:45 – 15:45) gaat niet door in B.3.10 maar in B.3.12, één verdieping hoger. In B.3.10 wordt een nieuw netwerk geïnstalleerd.",
+      "Neem je laptop en je code van labo 6 mee: we bouwen verder op de formulieren en voegen authenticatie toe. De deadline van labo 7 blijft vrijdag 4 december om 12:00.",
+      "Tot straks,\nJ. Maes"
+    ],
+    "linkedLesson": { "title": "Nieuw lokaal: B.3.12", "meta": "Vandaag 13:45 – 15:45 · labo" }
+  },
+  {
+    "id": "a2",
+    "title": "Inschrijven examenrooster januari kan tot 10 december",
+    "source": "Studentensecretariaat",
+    "courseId": null,
+    "author": "Studentensecretariaat",
+    "date": "2026-12-02T15:30:00",
+    "read": false,
+    "body": [
+      "Beste student,",
+      "Je kan je examenmomenten voor januari kiezen tot en met donderdag 10 december om 23:59. Combineer je vakken uit verschillende jaren? Controleer dan zeker of er geen overlap is.",
+      "Met vriendelijke groeten,\nHet studentensecretariaat"
+    ]
+  },
+  {
+    "id": "a3",
+    "title": "Feedback labo 6 staat online",
+    "source": "Full Stack Development",
+    "courseId": "full-stack-development",
+    "author": "J. Maes",
+    "date": "2026-11-30T17:05:00",
+    "read": true,
+    "body": [
+      "Beste studenten,",
+      "De feedback op labo 6 (formulieren & validatie) staat online op het leerplatform. Let vooral op foutmeldingen bij het veld en op zichtbare labels.",
+      "J. Maes"
+    ]
+  },
+  {
+    "id": "a4",
+    "title": "Gastcollege UX research op woensdag 9 december",
+    "source": "Interaction Design",
+    "courseId": "interaction-design",
+    "author": "L. De Smet",
+    "date": "2026-11-27T11:00:00",
+    "read": true,
+    "body": [
+      "Beste studenten,",
+      "Op woensdag 9 december om 13:45 geeft een UX researcher een gastcollege over usability tests in de praktijk. Lokaal B.2.08, aanwezigheid aangeraden.",
+      "L. De Smet"
+    ]
+  },
+  {
+    "id": "a5",
+    "title": "Bibliotheek langer open tijdens de blokperiode",
+    "source": "Campus",
+    "courseId": null,
+    "author": "Campus",
+    "date": "2026-11-26T09:00:00",
+    "read": true,
+    "body": [
+      "Vanaf maandag 21 december is de bibliotheek elke weekdag open van 08:00 tot 22:00. Reserveer je studieplek via de campus-app."
+    ]
+  },
+  {
+    "id": "a6",
+    "title": "Feedback persona & user flow staat online",
+    "source": "Interaction Design",
+    "courseId": "interaction-design",
+    "author": "L. De Smet",
+    "date": "2026-11-23T16:00:00",
+    "read": true,
+    "body": [
+      "Beste studenten,",
+      "Jullie feedback op de persona en user flow staat online. Neem ze mee in deel 1 van de eindopdracht.",
+      "L. De Smet"
+    ]
+  },
+  {
+    "id": "a7",
+    "title": "Herkansing Programming Fundamentals: nieuwe opdracht online",
+    "source": "Programming Fundamentals",
+    "courseId": "programming-fundamentals",
+    "author": "A. Jacobs",
+    "date": "2026-11-23T10:00:00",
+    "read": true,
+    "body": [
+      "Beste student,",
+      "De opdracht voor de herkansing staat online. Ze telt mee voor 40% van je eindcijfer.",
+      "A. Jacobs"
+    ]
+  }
+]

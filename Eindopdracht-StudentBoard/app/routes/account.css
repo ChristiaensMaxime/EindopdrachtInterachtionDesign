@@ -1,0 +1,54 @@
+.p-account {
+  display: grid;
+  gap: var(--space-300);
+  max-width: 46.5rem;
+}
+
+.p-account__profile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-300);
+  align-items: center;
+}
+
+.p-account__name {
+  flex: 1 1 12rem;
+}
+
+.p-account__facts {
+  display: grid;
+  gap: var(--space-200);
+
+  & div {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) 3fr;
+    gap: var(--space-050) var(--space-200);
+  }
+
+  & dd {
+    margin: 0;
+  }
+}
+
+.p-account__session {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (width < 48rem) {
+  .p-account {
+    gap: var(--space-200);
+  }
+
+  .p-account__profile {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .p-account__facts div {
+    grid-template-columns: 1fr;
+  }
+}

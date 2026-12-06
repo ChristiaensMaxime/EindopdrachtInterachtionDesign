@@ -1,0 +1,40 @@
+.c-toggle-group {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--space-025);
+  padding: var(--space-050);
+  border-radius: var(--radius-200);
+  background-color: var(--color-background-neutral);
+}
+
+.c-toggle-group__button {
+  --c-toggle-background: transparent;
+  --c-toggle-color: var(--color-text-subtle);
+
+  min-height: var(--space-400);
+  padding: 0 var(--space-150);
+  border: 0;
+  border-radius: var(--radius-100);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-20);
+  color: var(--c-toggle-color);
+  background-color: var(--c-toggle-background);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-quart),
+    color var(--duration-fast) var(--ease-out-quart);
+
+  &:hover {
+    --c-toggle-color: var(--color-text);
+  }
+
+  /* Gekozen: wit vlak + schaduw + SemiBold, niet enkel kleur */
+  &[aria-pressed='true'] {
+    --c-toggle-background: var(--color-background-surface);
+    --c-toggle-color: var(--color-text);
+
+    font-weight: var(--font-weight-semibold);
+    box-shadow: var(--elevation-100);
+  }
+}

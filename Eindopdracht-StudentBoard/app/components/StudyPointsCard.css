@@ -1,0 +1,31 @@
+.c-study-points {
+  display: flex;
+  gap: var(--space-300);
+  align-items: center;
+}
+
+.c-study-points--detailed {
+  flex-direction: column;
+  align-items: stretch;
+
+  & .c-donut {
+    align-self: center;
+  }
+}
+
+.c-study-points__years {
+  display: grid;
+  flex: 1;
+  gap: var(--space-200);
+}
+
+.c-study-points__year {
+  display: grid;
+  gap: var(--space-100);
+}
+
+.c-study-points__labels {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-100);
+}

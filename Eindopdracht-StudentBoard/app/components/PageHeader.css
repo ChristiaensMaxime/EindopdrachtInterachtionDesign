@@ -1,0 +1,50 @@
+.c-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+  align-items: center;
+}
+
+.c-page-header__text {
+  display: flex;
+  flex: 1 1 20rem;
+  flex-direction: column;
+  gap: var(--space-050);
+  min-width: 0;
+}
+
+.c-page-header__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-150);
+  align-items: center;
+}
+
+.c-page-header__title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-40);
+}
+
+.c-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+  align-items: center;
+}
+
+@media (width < 48rem) {
+  .c-page-header__title {
+    font-size: var(--font-size-xl);
+    line-height: var(--font-line-height-32);
+  }
+
+  /* Op mobiel staat het account al in de app bar. */
+  .c-page-header__avatar {
+    display: none;
+  }
+
+  .c-page-header__actions {
+    width: 100%;
+  }
+}

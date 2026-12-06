@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Studieboard-logo: Lucide graduation-cap op een tegel in de hoofdkleur.
+       Een gevulde tegel blijft zichtbaar op een lichte én een donkere tabbalk.
+       Een favicon kan de CSS-variabelen van de app niet lezen, daarom staan
+       de waarden hier letterlijk: #2d75d5 = token brand-500, #6da2e7 = brand-400.
+       (Geen dubbel streepje in een XML-commentaar: dat is ongeldige SVG.) -->
+  <style>
+    .tile { fill: #2d75d5; }
+    .icon { fill: none; stroke: #ffffff; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Donkere tabbalk: een lichte rand scheidt de tegel van de achtergrond. */
+    @media (prefers-color-scheme: dark) {
+      .tile { stroke: #6da2e7; stroke-width: 1; }
+    }
+  </style>
+  <rect class="tile" x="0.5" y="0.5" width="31" height="31" rx="8" />
+  <g class="icon" transform="translate(5 5) scale(0.9167)">
+    <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+    <path d="M22 10v6" />
+    <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+  </g>
+</svg>

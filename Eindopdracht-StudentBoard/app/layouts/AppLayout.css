@@ -1,0 +1,44 @@
+.l-app {
+  --l-app-sidebar-width: var(--size-sidebar);
+
+  display: grid;
+  grid-template-columns: var(--l-app-sidebar-width) minmax(0, 1fr);
+  min-height: 100dvh;
+
+  &[data-sidebar='rail'] {
+    --l-app-sidebar-width: var(--size-sidebar-collapsed);
+  }
+}
+
+.l-app__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+  width: 100%;
+  max-width: 80rem;
+  padding: var(--space-400);
+}
+
+.l-app__mobile-only {
+  display: none;
+}
+
+/* ---------- Mobiel: app bar boven, bottom bar onder ---------- */
+@media (width < 48rem) {
+  .l-app {
+    display: block;
+  }
+
+  .l-app__sidebar {
+    display: none;
+  }
+
+  .l-app__mobile-only {
+    display: contents;
+  }
+
+  .l-app__main {
+    gap: var(--space-200);
+    padding: var(--space-300) var(--space-200) calc(var(--space-800) + var(--space-400));
+  }
+}

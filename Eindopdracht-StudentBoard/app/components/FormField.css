@@ -1,0 +1,84 @@
+/* Velden (Figma: TextField, Select). Label altijd zichtbaar boven het veld. */
+.c-field {
+  display: grid;
+  gap: var(--space-100);
+  align-content: start;
+}
+
+.c-field--narrow {
+  width: 7rem;
+}
+
+.c-field__label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-20);
+}
+
+.c-field__control {
+  --c-field-border: var(--color-border-input);
+
+  width: 100%;
+  min-height: var(--size-control-md);
+  padding: 0 var(--space-150);
+  border: var(--border-width-200) solid var(--c-field-border);
+  border-radius: var(--radius-200);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-20);
+  background-color: var(--color-background-input);
+  transition: border-color var(--duration-fast) var(--ease-out-quart);
+
+  &::placeholder {
+    color: var(--color-text-subtlest);
+  }
+
+  &:hover {
+    --c-field-border: var(--color-border-input-hover);
+  }
+
+  &:focus-visible {
+    --c-field-border: var(--color-border-focus);
+
+    outline-offset: 0;
+  }
+
+  /* Fout: rand + melding onder het veld (niet enkel kleur: ook tekst) */
+  &[aria-invalid='true'],
+  &:user-invalid {
+    --c-field-border: var(--color-border-danger);
+  }
+
+  &:disabled {
+    color: var(--color-text-disabled);
+    background-color: var(--color-background-disabled);
+    cursor: not-allowed;
+  }
+}
+
+/* Native select behouden (beter op smartphone), enkel de pijl is eigen. */
+.c-field__control--select {
+  appearance: none;
+  padding-right: var(--space-600);
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-icon) 50%),
+    linear-gradient(135deg, var(--color-icon) 50%, transparent 50%);
+  background-position:
+    right var(--space-200) center,
+    right calc(var(--space-200) - 0.3125rem) center;
+  background-size:
+    0.3125rem 0.3125rem,
+    0.3125rem 0.3125rem;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.c-field__error {
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-20);
+  color: var(--color-text-danger);
+}
+
+.c-field__hint {
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-20);
+  color: var(--color-text-subtle);
+}

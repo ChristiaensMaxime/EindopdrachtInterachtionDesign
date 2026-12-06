@@ -1,0 +1,86 @@
+.c-bar-chart {
+  position: relative;
+}
+
+.c-bar-chart__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Lichte gridlines, geen kader (weg met de ruis) */
+.c-bar-chart__grid {
+  stroke: var(--color-chart-grid);
+  stroke-width: 1;
+}
+
+.c-bar-chart__y-label,
+.c-bar-chart__x-label {
+  font-size: var(--font-size-xs);
+  fill: var(--color-text-subtlest);
+}
+
+.c-bar-chart__y-label {
+  dominant-baseline: middle;
+}
+
+.c-bar-chart__x-label {
+  text-anchor: middle;
+
+  &[data-accent='true'] {
+    font-weight: var(--font-weight-semibold);
+    fill: var(--color-text-brand);
+  }
+}
+
+.c-bar-chart__bar {
+  fill: var(--color-chart-context);
+  cursor: pointer;
+  outline: none;
+  transition: opacity var(--duration-fast) var(--ease-out-quart);
+
+  /* Groeien van onder: transform-box nodig, anders schaalt hij vanuit de hoek van de svg. */
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: bar-grow var(--duration-normal) var(--ease-out-quart) both;
+  animation-delay: calc(var(--i) * var(--duration-stagger));
+
+  &[data-accent='true'] {
+    fill: var(--color-chart-accent);
+  }
+
+  /* Focus ring op een SVG-vorm: stroke i.p.v. outline */
+  &:focus-visible {
+    stroke: var(--color-border-focus);
+    stroke-width: 2;
+    paint-order: stroke;
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    scale: 1 0;
+  }
+}
+
+/* Highlight: de andere bars dimmen naar 40% (ook via toetsenbord en tik) */
+.c-bar-chart__svg:has(.c-bar-chart__bar:hover, .c-bar-chart__bar:focus)
+  .c-bar-chart__bar:not(:hover, :focus) {
+  opacity: var(--opacity-dimmed);
+}
+
+.c-bar-chart__tooltip {
+  position: absolute;
+  z-index: 5;
+  top: var(--y);
+  left: var(--x);
+  display: grid;
+  padding: var(--space-100) var(--space-150);
+  border-radius: var(--radius-200);
+  white-space: nowrap;
+  color: var(--color-text-inverse);
+  background-color: var(--color-background-inverse);
+  box-shadow: var(--elevation-200);
+  pointer-events: none;
+  translate: -50% calc(-100% - var(--space-100));
+}

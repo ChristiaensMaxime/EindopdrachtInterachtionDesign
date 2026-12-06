@@ -1,0 +1,26 @@
+.c-course-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-200);
+  color: var(--color-icon-accent);
+  background-color: var(--color-background-accent);
+
+  & svg {
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
+  }
+}
+
+.c-course-icon--lg {
+  width: var(--space-600);
+  height: var(--space-600);
+  border-radius: var(--radius-300);
+
+  & svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}

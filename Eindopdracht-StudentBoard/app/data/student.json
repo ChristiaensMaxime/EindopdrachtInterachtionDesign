@@ -1,0 +1,24 @@
+{
+  "now": "2026-12-03T10:12:00",
+  "lesweek": 11,
+  "academiejaar": "2026–2027",
+  "semester": 1,
+  "voornaam": "Noor",
+  "naam": "Noor Vandaele",
+  "initialen": "NV",
+  "email": "noor.vandaele@student.example",
+  "opleiding": "Multimedia & Creative Technology (MCT)",
+  "traject": "Flexibel · 2e jaar + 2 vakken uit het 1e jaar",
+  "trajectbegeleider": "E. Van Damme",
+  "laatstAangemeld": "2026-12-03T08:21:00",
+  "studiepunten": {
+    "totaal": 180,
+    "opgenomenDitJaar": 36,
+    "perJaar": [
+      { "jaar": 1, "behaald": 48, "max": 60 },
+      { "jaar": 2, "behaald": 30, "max": 60 },
+      { "jaar": 3, "behaald": 0, "max": 60 }
+    ]
+  },
+  "eersteExamen": { "courseId": "cloud-services", "date": "2027-01-11" }
+}

@@ -1,0 +1,27 @@
+.c-logo {
+  display: flex;
+  gap: var(--space-150);
+  align-items: center;
+  border-radius: var(--radius-200);
+}
+
+.c-logo__mark {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-300);
+  color: var(--color-text-on-brand);
+  background-color: var(--color-background-brand);
+
+  & svg {
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
+  }
+}
+
+.c-logo__name {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-28);
+}

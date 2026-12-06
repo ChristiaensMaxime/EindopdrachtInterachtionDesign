@@ -1,0 +1,27 @@
+.c-tag {
+  --c-tag-color: var(--color-text-subtle);
+  --c-tag-background: var(--color-background-neutral);
+
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--space-050);
+  align-items: center;
+  padding: var(--space-025) var(--space-100);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-16);
+  white-space: nowrap;
+  color: var(--c-tag-color);
+  background-color: var(--c-tag-background);
+
+  & svg {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+  }
+}
+
+.c-tag--brand {
+  --c-tag-color: var(--color-text-brand);
+  --c-tag-background: var(--color-background-brand-subtle);
+}

@@ -1,0 +1,35 @@
+.c-task-planner__list {
+  display: grid;
+  gap: var(--space-025);
+  margin-inline: calc(var(--space-100) * -1);
+}
+
+.c-task-planner__done {
+  color: var(--color-text-success);
+}
+
+/* Visuele bevestiging. Leeg = geen ruimte, maar het element blijft in de DOM. */
+.c-task-planner__feedback {
+  display: flex;
+  gap: var(--space-100);
+  align-items: center;
+  padding: var(--space-100) var(--space-150);
+  border-radius: var(--radius-200);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-16);
+  color: var(--color-text-success);
+  background-color: var(--color-background-success-subtle);
+
+  & svg {
+    flex-shrink: 0;
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+    color: var(--color-icon-success);
+  }
+
+  &:empty {
+    padding: 0;
+    margin-top: calc(var(--c-card-gap) * -1);
+  }
+}

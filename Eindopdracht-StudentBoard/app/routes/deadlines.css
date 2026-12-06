@@ -1,0 +1,66 @@
+.p-deadlines {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-300);
+  align-items: start;
+}
+
+/* Desktop: de samenvatting staat rechts. Ze heeft geen focusbare elementen,
+   dus de focusvolgorde blijft logisch. */
+.p-deadlines__status {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.p-deadlines__list {
+  grid-column: 1;
+  grid-row: 1;
+  container-type: inline-size;
+}
+
+.p-deadlines__group {
+  display: grid;
+  gap: var(--space-100);
+
+  & h3 {
+    padding-inline: var(--space-150);
+  }
+}
+
+.p-deadlines__empty {
+  display: grid;
+  gap: var(--space-150);
+  justify-items: center;
+  padding: var(--space-400) var(--space-300);
+  border-radius: var(--radius-300);
+  text-align: center;
+  background-color: var(--color-background);
+}
+
+.p-deadlines__empty-icon {
+  display: grid;
+  place-items: center;
+  width: var(--space-600);
+  height: var(--space-600);
+  border-radius: var(--radius-full);
+  color: var(--color-icon);
+  background-color: var(--color-background-neutral);
+
+  & svg {
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
+  }
+}
+
+@media (width < 64rem) {
+  .p-deadlines {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-200);
+  }
+
+  .p-deadlines__status,
+  .p-deadlines__list {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

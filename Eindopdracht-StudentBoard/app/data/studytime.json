@@ -1,0 +1,30 @@
+{
+  "weekGoal": 20,
+  "week": [
+    { "id": "2026-11-27", "label": "vr", "long": "vr 27 nov", "hours": 3 },
+    { "id": "2026-11-28", "label": "za", "long": "za 28 nov", "hours": 1.5 },
+    { "id": "2026-11-29", "label": "zo", "long": "zo 29 nov", "hours": 2 },
+    { "id": "2026-11-30", "label": "ma", "long": "ma 30 nov", "hours": 2.5 },
+    { "id": "2026-12-01", "label": "di", "long": "di 1 dec", "hours": 3 },
+    { "id": "2026-12-02", "label": "wo", "long": "wo 2 dec", "hours": 4.5 },
+    { "id": "2026-12-03", "label": "do", "long": "do 3 dec (vandaag)", "hours": 1 }
+  ],
+  "semester": [
+    { "id": "w1", "label": "1", "long": "lesweek 1", "hours": 8 },
+    { "id": "w2", "label": "2", "long": "lesweek 2", "hours": 10 },
+    { "id": "w3", "label": "3", "long": "lesweek 3", "hours": 12 },
+    { "id": "w4", "label": "4", "long": "lesweek 4", "hours": 11 },
+    { "id": "w5", "label": "5", "long": "lesweek 5", "hours": 14 },
+    { "id": "w6", "label": "6", "long": "lesweek 6", "hours": 9 },
+    { "id": "w7", "label": "7", "long": "lesweek 7", "hours": 13 },
+    { "id": "w8", "label": "8", "long": "lesweek 8", "hours": 15 },
+    { "id": "w9", "label": "9", "long": "lesweek 9", "hours": 16 },
+    { "id": "w10", "label": "10", "long": "lesweek 10", "hours": 18 },
+    { "id": "w11", "label": "11", "long": "lesweek 11 (deze week)", "hours": 17.5 }
+  ],
+  "averages": [
+    { "id": "s1-25", "label": "S1 ’25", "long": "semester 1, 2025", "score": 11.8 },
+    { "id": "s2-25", "label": "S2 ’25", "long": "semester 2, 2025", "score": 12.9 },
+    { "id": "s1-26", "label": "S1 ’26", "long": "semester 1, 2026", "score": 14.2 }
+  ]
+}

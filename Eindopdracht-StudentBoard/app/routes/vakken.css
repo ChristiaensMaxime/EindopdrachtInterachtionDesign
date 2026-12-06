@@ -1,0 +1,12 @@
+.p-courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: var(--space-300);
+  align-items: stretch; /* kaarten in één rij even hoog */
+}
+
+@media (width < 48rem) {
+  .p-courses {
+    gap: var(--space-200);
+  }
+}

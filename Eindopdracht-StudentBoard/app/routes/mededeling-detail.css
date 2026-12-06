@@ -1,0 +1,85 @@
+/* Desktop: kop, tekst en acties samen in één kaart (Figma: Card · Detail · <article>). */
+.p-news-detail {
+  display: grid;
+  gap: var(--space-300);
+  padding: var(--space-300);
+  border: var(--border-width-100) solid var(--color-border);
+  border-radius: var(--radius-400);
+  background-color: var(--color-background-surface);
+  box-shadow: var(--elevation-100);
+}
+
+.p-news-detail__head {
+  display: grid;
+  gap: var(--space-100);
+}
+
+/* Desktop: de tekst zit al in de kaart, dus geen tweede kader. */
+.p-news-detail__body {
+  gap: var(--space-200);
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.p-news-detail__paragraph {
+  max-width: 65ch;
+  font-size: var(--font-size-md);
+  line-height: var(--font-line-height-24);
+  white-space: pre-line;
+}
+
+.p-news-detail__lesson {
+  display: flex;
+  gap: var(--space-150);
+  align-items: flex-start;
+  padding: var(--space-150) var(--space-200);
+  border-radius: var(--radius-300);
+  background-color: var(--color-background-accent);
+
+  & svg {
+    flex-shrink: 0;
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
+    color: var(--color-icon-accent);
+  }
+
+  & > span {
+    display: grid;
+  }
+}
+
+.p-news-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+  align-items: center;
+}
+
+/* Mobiel (Figma Mobile · Mededeling detail): kop los, tekst in een kaart, knoppen vol. */
+@media (width < 48rem) {
+  .p-news-detail {
+    gap: var(--space-200);
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .p-news-detail__body {
+    padding: var(--space-200);
+    border: var(--border-width-100) solid var(--color-border);
+    box-shadow: var(--elevation-100);
+  }
+
+  .p-news-detail__actions {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+
+    & .c-link {
+      justify-content: center;
+      min-height: var(--size-control-md);
+    }
+  }
+}

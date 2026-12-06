@@ -1,0 +1,139 @@
+.c-nav-item {
+  --c-nav-item-color: var(--color-text-subtle);
+  --c-nav-item-icon-color: var(--color-icon);
+  --c-nav-item-background: transparent;
+  --c-nav-item-weight: var(--font-weight-medium);
+
+  position: relative;
+  display: flex;
+  gap: var(--space-150);
+  align-items: center;
+  border-radius: var(--radius-200);
+  font-size: var(--font-size-sm);
+  font-weight: var(--c-nav-item-weight);
+  line-height: var(--font-line-height-20);
+  color: var(--c-nav-item-color);
+  background-color: var(--c-nav-item-background);
+  transition: background-color var(--duration-fast) var(--ease-out-quart);
+
+  &:hover {
+    --c-nav-item-background: var(--color-background-neutral);
+    --c-nav-item-color: var(--color-text);
+  }
+
+  /* Actief: indicator (vlak) + SemiBold + hoofdkleur, dus niet enkel kleur */
+  &[aria-current] {
+    --c-nav-item-background: var(--color-background-brand-subtle);
+    --c-nav-item-color: var(--color-text-brand);
+    --c-nav-item-icon-color: var(--color-icon-brand);
+    --c-nav-item-weight: var(--font-weight-semibold);
+  }
+}
+
+.c-nav-item__icon {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  color: var(--c-nav-item-icon-color);
+
+  & svg {
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
+  }
+}
+
+.c-nav-item__label {
+  flex: 1;
+}
+
+.c-nav-item__count {
+  padding: 0 var(--space-100);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-16);
+  color: var(--color-text-subtle);
+  background-color: var(--color-background-neutral);
+}
+
+/* Teller op het icoon (rail en bottom bar) */
+.c-nav-item__dot {
+  position: absolute;
+  top: calc(var(--space-100) * -1);
+  right: calc(var(--space-100) * -1);
+  display: grid;
+  place-items: center;
+  min-width: var(--space-200);
+  height: var(--space-200);
+  padding: 0 var(--space-050);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-16);
+  color: var(--color-text-on-brand);
+  background-color: var(--color-background-brand);
+}
+
+/* ---------- Sidebar ---------- */
+.c-nav-item--sidebar {
+  padding: var(--space-150);
+}
+
+/* ---------- Rail (ingeklapte sidebar) ---------- */
+.c-nav-item--rail {
+  justify-content: center;
+  width: var(--space-600);
+  height: var(--space-600);
+}
+
+/* Tooltip met het label, bij hover én focus */
+.c-nav-item__tooltip {
+  position: absolute;
+  z-index: 10;
+  left: calc(100% + var(--space-100));
+  padding: var(--space-050) var(--space-100);
+  border-radius: var(--radius-100);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-16);
+  white-space: nowrap;
+  color: var(--color-text-inverse);
+  background-color: var(--color-background-inverse);
+  box-shadow: var(--elevation-200);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-out-quart);
+
+  .c-nav-item:hover &,
+  .c-nav-item:focus-visible & {
+    opacity: 1;
+  }
+}
+
+/* ---------- Bottom bar (mobiel) ---------- */
+.c-nav-item--bottom {
+  flex-direction: column;
+  gap: var(--space-050);
+  padding: var(--space-050) 0;
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-16);
+  background-color: transparent;
+
+  &:hover {
+    background-color: transparent;
+  }
+
+  & .c-nav-item__icon {
+    width: var(--space-600);
+    height: var(--space-400);
+    border-radius: var(--radius-full);
+    background-color: var(--c-nav-item-background);
+    transition: background-color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  & .c-nav-item__dot {
+    top: calc(var(--space-050) * -1);
+    right: var(--space-050);
+  }
+}

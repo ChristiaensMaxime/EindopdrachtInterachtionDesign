@@ -1,0 +1,66 @@
+.c-switch {
+  display: flex;
+  gap: var(--space-200);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.c-switch__text {
+  display: grid;
+  gap: var(--space-025);
+}
+
+.c-switch__toggle {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+}
+
+/* De native checkbox is de baan; de knop ligt erbovenop. */
+.c-switch__control {
+  --c-switch-track: var(--color-background-neutral-pressed);
+  --c-switch-border: var(--color-border-input);
+
+  appearance: none;
+  width: 2.5rem;
+  height: 1.5rem;
+  border: var(--border-width-200) solid var(--c-switch-border);
+  border-radius: var(--radius-full);
+  background-color: var(--c-switch-track);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-quart),
+    border-color var(--duration-fast) var(--ease-out-quart);
+
+  &:hover {
+    --c-switch-border: var(--color-border-input-hover);
+  }
+
+  /* Aan: hoofdkleur + knop rechts (positie, niet enkel kleur) */
+  &:checked {
+    --c-switch-track: var(--color-background-brand);
+    --c-switch-border: var(--color-background-brand);
+  }
+
+  &:checked:hover {
+    --c-switch-track: var(--color-background-brand-hover);
+    --c-switch-border: var(--color-background-brand-hover);
+  }
+}
+
+.c-switch__thumb {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-surface);
+  box-shadow: var(--elevation-100);
+  pointer-events: none;
+  transition: translate var(--duration-fast) var(--ease-out-quart);
+
+  .c-switch__control:checked + & {
+    translate: 1rem 0;
+  }
+}

@@ -1,0 +1,151 @@
+.p-course {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-300);
+  align-items: start;
+}
+
+.p-course__main,
+.p-course__aside {
+  display: grid;
+  gap: var(--space-300);
+}
+
+.p-course__back {
+  width: fit-content;
+
+  /* .c-link schuift zijn icoon naar rechts; een terug-chevron hoort naar links. */
+  &:is(:hover, :focus-visible) {
+    --c-link-arrow-translate: calc(var(--space-050) * -1);
+  }
+}
+
+.p-course__tags {
+  display: flex;
+  gap: var(--space-100);
+}
+
+.p-course__days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-200) var(--space-300);
+}
+
+.p-course__day {
+  display: grid;
+  gap: var(--space-100);
+  align-content: start;
+}
+
+.p-course__announcements {
+  display: grid;
+  gap: var(--space-050);
+}
+
+.p-course__announcement {
+  display: grid;
+  gap: var(--space-025);
+  padding: var(--space-150) var(--space-150) var(--space-150) var(--space-400);
+  border-radius: var(--radius-300);
+  transition: background-color var(--duration-fast) var(--ease-out-quart);
+
+  &:hover {
+    background-color: var(--color-background-surface-hover);
+  }
+
+  &[data-unread='true'] .text-label-md {
+    font-weight: var(--font-weight-semibold);
+  }
+}
+
+.p-course__facts {
+  display: grid;
+  gap: var(--space-200);
+
+  & div {
+    display: grid;
+    grid-template-columns: var(--size-icon-sm) 1fr;
+    gap: 0 var(--space-100);
+  }
+
+  & svg {
+    grid-row: span 2;
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+    margin-top: var(--space-025);
+    color: var(--color-icon);
+  }
+
+  & dd {
+    grid-column: 2;
+    margin: 0;
+  }
+}
+
+.p-course__score {
+  display: flex;
+  gap: var(--space-100);
+  align-items: baseline;
+}
+
+.p-course__progress {
+  display: grid;
+  gap: var(--space-100);
+}
+
+.p-course__progress-labels {
+  display: flex;
+  justify-content: space-between;
+}
+
+.p-course__materials {
+  display: grid;
+  gap: var(--space-050);
+}
+
+.p-course__material {
+  display: flex;
+  gap: var(--space-150);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-100) 0;
+  border-radius: var(--radius-200);
+
+  & > span {
+    display: grid;
+  }
+
+  & svg {
+    flex-shrink: 0;
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+    color: var(--color-icon);
+  }
+
+  &:hover .p-course__material-label {
+    text-decoration: underline;
+  }
+}
+
+.p-course__material-label {
+  color: var(--color-text-brand);
+}
+
+@media (width < 64rem) {
+  .p-course {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width < 48rem) {
+  .p-course,
+  .p-course__main,
+  .p-course__aside {
+    gap: var(--space-200);
+  }
+
+  /* Mobiel: de terugknop staat in de app bar */
+  .p-course__back {
+    display: none;
+  }
+}

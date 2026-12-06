@@ -1,0 +1,82 @@
+/*
+ * motion.css: view transitions + reduced motion.
+ * Elke animatie in dit project heeft een uit-variant (les Micro interactions).
+ */
+
+/* ---------- View transitions (les View transitions) ---------- */
+
+/* Paginawissel: korte cross-fade met een kleine verschuiving. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+/* Eén class op de boundary; old (vertrekt) en new (komt binnen) krijgen elk hun animatie. */
+::view-transition-new(.page) {
+  animation: page-in var(--duration-normal) var(--ease-out-quart) both;
+}
+::view-transition-old(.page) {
+  animation: page-out var(--duration-fast) var(--ease-in-quart) both;
+}
+
+/* Deadlines filteren: wat wegvalt fade + 4px omhoog, wat erbij komt fade in. */
+@keyframes deadline-out {
+  to {
+    opacity: 0;
+    translate: 0 -0.25rem;
+  }
+}
+@keyframes deadline-in {
+  from {
+    opacity: 0;
+  }
+}
+::view-transition-old(.deadline-out) {
+  animation: deadline-out var(--duration-fast) var(--ease-in-quart) both;
+}
+::view-transition-new(.deadline-in) {
+  animation: deadline-in var(--duration-fast) var(--ease-out-quart) both;
+}
+::view-transition-group(.deadline-move) {
+  animation-duration: var(--duration-normal);
+  animation-timing-function: var(--ease-out-quart);
+}
+
+/* ---------- Reduced motion ---------- */
+/*
+ * 2 bronnen: de systeeminstelling (tenzij de gebruiker "Animaties beperken"
+ * uitzette = data-motion="full") of de switch in Instellingen (data-motion="reduce").
+ * Animaties starten "from" een begintoestand, dus zonder animatie staat alles
+ * meteen in de eindstaat (ook stroke-dashoffset).
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) *,
+  :root:not([data-motion='full']) *::before,
+  :root:not([data-motion='full']) *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  :root:not([data-motion='full'])::view-transition-group(*),
+  :root:not([data-motion='full'])::view-transition-old(*),
+  :root:not([data-motion='full'])::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+:root[data-motion='reduce'] *,
+:root[data-motion='reduce'] *::before,
+:root[data-motion='reduce'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+:root[data-motion='reduce']::view-transition-group(*),
+:root[data-motion='reduce']::view-transition-old(*),
+:root[data-motion='reduce']::view-transition-new(*) {
+  animation: none !important;
+}
