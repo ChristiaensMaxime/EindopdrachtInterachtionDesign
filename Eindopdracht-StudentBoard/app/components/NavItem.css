@@ -21,7 +21,9 @@
     --c-nav-item-color: var(--color-text);
   }
 
-  /* Actief: indicator (vlak) + SemiBold + hoofdkleur, dus niet enkel kleur */
+  /* Actief: indicator (vlak) + SemiBold + hoofdkleur, dus niet enkel kleur
+     PRESENTATIE §4: <NavLink> zet zelf aria-current="page"; ik stijl op dat
+     attribuut, dus geen extra class. Zelfde attribuut leest de screen reader voor. */
   &[aria-current] {
     --c-nav-item-background: var(--color-background-brand-subtle);
     --c-nav-item-color: var(--color-text-brand);

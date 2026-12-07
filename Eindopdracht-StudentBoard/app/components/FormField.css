@@ -42,7 +42,9 @@
     outline-offset: 0;
   }
 
-  /* Fout: rand + melding onder het veld (niet enkel kleur: ook tekst) */
+  /* Fout: rand + melding onder het veld (niet enkel kleur: ook tekst)
+     PRESENTATIE §9 · reserve: :user-invalid (i.p.v. :invalid) kleurt pas rood
+     nadat de gebruiker het veld aanraakte, niet al bij het laden. */
   &[aria-invalid='true'],
   &:user-invalid {
     --c-field-border: var(--color-border-danger);

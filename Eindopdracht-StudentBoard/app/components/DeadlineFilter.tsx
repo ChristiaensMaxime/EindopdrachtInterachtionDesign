@@ -21,6 +21,10 @@ type DeadlineFilterProps = {
 /**
  * Filterformulier (Figma: Filter · <form role="search">).
  * Filtert meteen bij typen of kiezen; Enter verstuurt niets (preventDefault).
+ *
+ * PRESENTATIE §4 · form element dat iets doet: type="search" + 2 native <select>
+ * (beter op smartphone), elk met een zichtbaar <label htmlFor>. De live region
+ * onderaan zegt "4 deadlines gevonden" aan de screen reader.
  */
 export function DeadlineFilter({
   query,

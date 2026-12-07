@@ -39,7 +39,8 @@
   outline: none;
   transition: opacity var(--duration-fast) var(--ease-out-quart);
 
-  /* Groeien van onder: transform-box nodig, anders schaalt hij vanuit de hoek van de svg. */
+  /* Groeien van onder: transform-box nodig, anders schaalt hij vanuit de hoek van de svg.
+     PRESENTATIE §5 · Interactie 3: --i = index van de bar → 60 ms vertraging per bar. */
   transform-box: fill-box;
   transform-origin: bottom;
   animation: bar-grow var(--duration-normal) var(--ease-out-quart) both;
@@ -63,7 +64,9 @@
   }
 }
 
-/* Highlight: de andere bars dimmen naar 40% (ook via toetsenbord en tik) */
+/* Highlight: de andere bars dimmen naar 40% (ook via toetsenbord en tik)
+   PRESENTATIE §9 · :has() (2e voorbeeld): "heeft de svg een bar met hover of
+   focus? Dim dan alle ándere bars." Geen JS-state nodig voor de highlight. */
 .c-bar-chart__svg:has(.c-bar-chart__bar:hover, .c-bar-chart__bar:focus)
   .c-bar-chart__bar:not(:hover, :focus) {
   opacity: var(--opacity-dimmed);

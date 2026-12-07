@@ -3,6 +3,8 @@
 
   display: grid;
   grid-template-columns: var(--l-app-sidebar-width) minmax(0, 1fr);
+  /* PRESENTATIE §9 · reserve: dvh = dynamic viewport height. Volle hoogte
+     zonder te springen als de adresbalk op mobiel in- en uitschuift. */
   min-height: 100dvh;
 
   &[data-sidebar='rail'] {

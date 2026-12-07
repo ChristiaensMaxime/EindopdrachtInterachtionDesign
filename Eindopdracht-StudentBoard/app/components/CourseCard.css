@@ -21,7 +21,8 @@
     translate: 0 calc(var(--space-025) * -1);
   }
 
-  /* Focus: de ring komt rond de kaart, niet rond de titel */
+  /* Focus: de ring komt rond de kaart, niet rond de titel
+     PRESENTATIE §9 · :has() (3e voorbeeld): de link heeft de focus, de kaart de ring. */
   &:has(.c-course-card__link:focus-visible) {
     outline: var(--border-width-200) solid var(--color-border-focus);
     outline-offset: var(--border-width-200);

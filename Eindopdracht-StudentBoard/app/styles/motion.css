@@ -5,6 +5,20 @@
 
 /* ---------- View transitions (les View transitions) ---------- */
 
+/*
+ * PRESENTATIE §6 · View transitions in het Animations-paneel
+ * Demo: DevTools > ⋮ > More tools > Animations, snelheid 10% of 25%, klik op een
+ * nav-item. Ease-out voor wat binnenkomt, ease-in voor wat vertrekt: het oude
+ * beeld gaat snel weg (150 ms), het nieuwe komt rustig binnen (300 ms).
+ *   old(.page)            fade uit                 150 ms  ease-in-quart
+ *   new(.page)            fade in + 0.5rem omhoog  300 ms  ease-out-quart
+ *   old(.deadline-out)    fade uit + 0.25rem op    150 ms  ease-in-quart
+ *   new(.deadline-in)     fade in                  150 ms  ease-out-quart
+ *   group(.deadline-move) schuift naar nieuwe plek 300 ms  ease-out-quart
+ * Waarom: bij een paginawissel verhuist de focus niet, de animatie toont dat er
+ * iets nieuws is. Bij filteren zie je wat wegvalt en waar de rest heen schuift.
+ */
+
 /* Paginawissel: korte cross-fade met een kleine verschuiving. */
 @keyframes page-in {
   from {
@@ -54,6 +68,13 @@
  * uitzette = data-motion="full") of de switch in Instellingen (data-motion="reduce").
  * Animaties starten "from" een begintoestand, dus zonder animatie staat alles
  * meteen in de eindstaat (ook stroke-dashoffset).
+ *
+ * PRESENTATIE §5 · Reduced motion
+ * - React zet view transitions NIET zelf uit: deze media query is verplicht.
+ * - Functionaliteit blijft hetzelfde, je verliest alleen beweging: vinkje meteen
+ *   zichtbaar, bars meteen vol, lijn volledig getekend.
+ * - Demo: DevTools > Rendering > "prefers-reduced-motion: reduce", dan een taak
+ *   afvinken en filteren.
  */
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion='full']) *,

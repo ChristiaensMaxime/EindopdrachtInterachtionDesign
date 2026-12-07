@@ -22,6 +22,9 @@ const PERIOD = {
  * Rules: andere data, nieuw maximum, hoogtes herberekend; KPI wisselt mee.
  * Feedback: bars groeien opnieuw van onder (60 ms per bar); hover/focus = tooltip.
  * Loops & modes: eenmalig per wissel; reduced motion = meteen de eindstaat.
+ *
+ * PRESENTATIE §5 (extra interactie): toggle buttons, geen tabs en geen switch,
+ * want het is een contextuele weergave op dit scherm (les Focus on Forms).
  */
 export function StudyTimeCard() {
   const [period, setPeriod] = useState<Period>('week')

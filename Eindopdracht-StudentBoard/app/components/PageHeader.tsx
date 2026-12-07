@@ -23,6 +23,9 @@ type PageHeaderProps = {
  * Kop van elke pagina: één <h1> + een eigen <title> (les Routing).
  * Na een paginawissel krijgt de h1 de focus, zodat een screen reader
  * de nieuwe pagina aankondigt (les Accessibility).
+ *
+ * PRESENTATIE §7: tabIndex={-1} = focusbaar via code, maar geen Tab-stop.
+ * Niet bij de eerste keer laden (pageLoad.isInitial), anders sla je de skip link over.
  */
 export function PageHeader({
   title,

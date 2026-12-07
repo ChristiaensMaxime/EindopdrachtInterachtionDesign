@@ -60,6 +60,8 @@ export default function AppLayout() {
 
   return (
     <div className="l-app" data-sidebar={sidebarCollapsed ? 'rail' : 'open'}>
+      {/* PRESENTATIE §7: de eerste Tab toont deze skip link naar <main id="main">.
+          Gewone <a href>, want het is een anker op dezelfde pagina, geen route. */}
       <a href="#main" className="skip-link">
         Naar de inhoud
       </a>
@@ -80,7 +82,9 @@ export default function AppLayout() {
       {/* Paginawissel: React Router zet navigaties zelf in een transition.
           "page" = de class waarop motion.css de animatie zet.
           Type "in-page" (filter, Week/Semester…): enkel de standaard cross-fade,
-          anders schuift de hele pagina mee terwijl maar één kaart verandert. */}
+          anders schuift de hele pagina mee terwijl maar één kaart verandert.
+          PRESENTATIE §6: een gewone setState animeert niet, daarom startTransition
+          (lib/transitions.ts). De timings staan in styles/motion.css. */}
       <ViewTransition default={{ [IN_PAGE]: 'auto', default: 'page' }}>
         <main id="main" className="l-app__main">
           <Outlet context={appState} />
