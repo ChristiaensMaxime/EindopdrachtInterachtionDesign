@@ -62,6 +62,9 @@
   }
 }
 
+/* PRESENTATIE §9 · container queries (2e voorbeeld): het formulier herschikt
+   zich naar 2 kolommen en daarna 1, op basis van de kaartbreedte.
+   De container is .p-deadlines__list (deadlines.css). */
 @container (width < 36rem) {
   .c-deadline-filter {
     grid-template-columns: 1fr 1fr;

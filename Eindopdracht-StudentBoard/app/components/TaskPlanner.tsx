@@ -13,6 +13,9 @@ import './TaskPlanner.css'
  * Rules: "x van y klaar" en de balk worden berekend uit de takenlijst.
  * Feedback: vinkje tekent in, titel streept door, balk schuift, live region.
  * Loops & modes: alles klaar → "Alles klaar voor vandaag" i.p.v. de balk.
+ *
+ * PRESENTATIE §5: de visuele feedback zit in TaskItem.css (scale, vinkje tekenen,
+ * doorstrepen via :has(:checked)). Opnieuw klikken = taak terug open.
  */
 export function TaskPlanner() {
   const { tasks, toggleTask } = useAppState()

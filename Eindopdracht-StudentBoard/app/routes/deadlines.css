@@ -15,6 +15,7 @@
 .p-deadlines__list {
   grid-column: 1;
   grid-row: 1;
+  /* PRESENTATIE §9: container voor de @container-regels in DeadlineFilter.css */
   container-type: inline-size;
 }
 

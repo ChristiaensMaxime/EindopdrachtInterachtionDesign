@@ -20,6 +20,13 @@
     }
   }
 
+  /*
+   * PRESENTATIE §9 · Nieuwe CSS feature 2: :has()
+   * Wat: een parent stijlen op basis van wat erin zit. Alleen de checkbox krijgt
+   * :checked, maar de hele rij verandert van stijl: zonder extra class of JS.
+   * Ondersteuning: Baseline sinds dec 2023 (Chrome/Edge 105, Safari 15.4, Firefox 121).
+   * Testen: vink een taak af, of DevTools > Elements > :hov > :checked forceren.
+   */
   /* Afgevinkt: titel streept door en dimt */
   &:has(:checked) {
     --c-task-title-color: var(--color-text-subtle);
@@ -33,7 +40,9 @@
   margin-top: var(--space-025);
   transition: scale var(--duration-fast) var(--ease-out-quart);
 
-  /* Ingedrukt (de hele rij is het label): vakje + vinkje veren samen in. */
+  /* Ingedrukt (de hele rij is het label): vakje + vinkje veren samen in.
+     PRESENTATIE §5 · Interactie 1, feedback stap 1: scale 0.9.
+     Individual transform (scale i.p.v. transform: scale()), dus apart animeerbaar. */
   .c-task:active & {
     scale: 0.9;
   }
@@ -77,7 +86,9 @@
   }
 }
 
-/* Vinkje tekent in (200 ms ease-out). Reduced motion: meteen de eindstaat. */
+/* Vinkje tekent in (200 ms ease-out). Reduced motion: meteen de eindstaat.
+   PRESENTATIE §5 · Interactie 1, feedback stap 2: het pad heeft pathLength 1,
+   dus stroke-dashoffset 1 = onzichtbaar, 0 = volledig getekend. */
 .c-task__checkbox:checked + .c-task__check path {
   stroke-dashoffset: 0;
 }

@@ -30,6 +30,10 @@ const GROUPS = ['Te laat', 'Deze week', 'Later', 'Ingediend']
  * Rules: zichtbare lijst = filter op status, vak en zoekterm, berekend tijdens het renderen.
  * Feedback: items vallen weg of schuiven (view transition), teller in een live region.
  * Loops & modes: 0 resultaten = lege staat met "Filters wissen"; status en vak in de URL.
+ *
+ * PRESENTATIE §5 + §3: waarom staat de zoekterm NIET in de URL (status en vak wel)?
+ * Typen moet direct reageren; een router-navigatie per toets is zwaar en zou elke
+ * toets animeren. "Filters wissen" zet de focus terug in het zoekveld (useRef).
  */
 export default function DeadlinesPage() {
   const [searchParams, setSearchParams] = useSearchParams()

@@ -112,6 +112,14 @@
   --color-shadow-subtle: var(--shadow-light-subtle);
 }
 
+/*
+ * PRESENTATIE §8 · Light/dark
+ * Enkel de design tokens wisselen; componenten weten niet welk thema actief is.
+ * 2 bronnen: de OS-instelling (deze media query) en Instellingen > Thema
+ * (data-theme op <html>, bewaard in localStorage). :not([data-theme="light"])
+ * = "volg het systeem, tenzij de gebruiker zelf Licht koos".
+ * Demo: DevTools > Rendering > prefers-color-scheme: dark.
+ */
 /* Mode Dark: systeem (tenzij de gebruiker Licht koos) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {

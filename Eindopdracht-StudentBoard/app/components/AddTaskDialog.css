@@ -8,6 +8,8 @@
   background-color: var(--color-background-surface);
   box-shadow: var(--elevation-200);
 
+  /* PRESENTATIE §9 · reserve: color-mix() maakt een doorschijnende backdrop
+     uit een token, dus hij werkt in light én dark zonder extra token. */
   &::backdrop {
     background-color: color-mix(
       in srgb,
@@ -16,7 +18,9 @@
     );
   }
 
-  /* Binnenkomen: ease-out. @starting-style = de stijl vlak voor het openen. */
+  /* Binnenkomen: ease-out. @starting-style = de stijl vlak voor het openen.
+     PRESENTATIE §9 · reserve: zonder @starting-style kan je niet animeren vanaf
+     display: none (de dialoog bestaat dan nog niet visueel). */
   &[open] {
     opacity: 1;
     translate: 0 0;

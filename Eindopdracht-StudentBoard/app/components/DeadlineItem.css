@@ -1,4 +1,12 @@
-/* De lijst is een container: het item past zich aan de kaartbreedte aan. */
+/*
+ * PRESENTATIE §9 · Nieuwe CSS feature 1: container queries
+ * Wat: het item past zich aan de breedte van zijn CONTAINER aan, niet van het
+ * scherm. Zo werkt hetzelfde DeadlineItem in de brede lijst (Deadlines-pagina)
+ * én in de smalle kaart (Overzicht).
+ * Ondersteuning: Baseline sinds 2023 (Chrome/Edge 105, Safari 16, Firefox 110).
+ * Testen: venster smaller maken → de items op het Overzicht worden eerder compact
+ * dan die op Deadlines. DevTools > Elements: klik op de "container"-badge.
+ */
 .c-deadline-list {
   display: grid;
   gap: var(--space-050);
@@ -92,7 +100,9 @@
   color: var(--color-icon);
 }
 
-/* Layout=Compact (Figma): badge onder de titel op smalle kaarten */
+/* Layout=Compact (Figma): badge onder de titel op smalle kaarten.
+   PRESENTATIE §2 + §9: Figma-variant "Compact" = deze @container-regel,
+   geen aparte React-prop. De lijst (.c-deadline-list) is de container. */
 @container (width < 30rem) {
   .c-deadline {
     grid-template-columns: auto minmax(0, 1fr) auto;
